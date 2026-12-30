@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="kr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>컬렉션 — 뿌니도래</title>
+<meta name="description" id="metaDesc" content="뿌니도래 컬렉션 66점 — 드레스, 바디수트, 아우터, 탑. 스마트스토어 구매 링크.">
+<meta name="theme-color" content="#F7F3EC">
+<meta property="og:title" content="컬렉션 — 뿌니도래">
+<meta property="og:description" content="뿌니도래 컬렉션 66점 — 드레스, 바디수트, 아우터, 탑. 스마트스토어 구매 링크.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="assets/logo/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&amp;family=Noto+Serif+KR:wght@300;400;500&amp;family=Noto+Serif+JP:wght@400&amp;family=Noto+Serif+TC:wght@400&amp;family=Noto+Serif+SC:wght@400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* ==========================================================
+   PUNIDORAE · 뿌니도래 — v3 A-tier skeleton
+   좌우대칭 · 통일성 · 0.1mm 교체 불변 그리드
+   warm ivory · paper · deep charcoal · greige
+   hairline · border-radius 0 · fixed aspect-ratio slots
+   ========================================================== */
+:root{
+  --ivory:#F7F3EC;
+  --paper:#FCFBF8;
+  --story:#F8F5F0;
+  --ink:#1F1C19;
+  --ink-2:#4E4841;
+  --muted:#8B8277;
+  --greige:#E5DDD2;
+  --greige-2:#EFEAE1;
+  --dark:#1F1C19;
+  --light:#F5F0E6;
+  --line:rgba(31,28,25,.14);
+  --line-2:rgba(31,28,25,.08);
+  --line-light:rgba(245,240,230,.22);
+  --serif-en:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --serif-kr:'Noto Serif KR','Noto Serif CJK KR',serif;
+  --serif-cjk:'Noto Serif KR','Noto Serif CJK KR',serif;
+  --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic','Hiragino Sans','Yu Gothic','PingFang TC','Microsoft JhengHei','PingFang SC','Microsoft YaHei',sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --head-h:64px;
+  --container:1280px;
+}
+html[lang="ja"]{--serif-cjk:'Noto Serif JP','Noto Serif KR',serif}
+html[lang="zh-Hant"]{--serif-cjk:'Noto Serif TC','Noto Serif KR',serif}
+html[lang="zh-Hans"]{--serif-cjk:'Noto Serif SC','Noto Serif KR',serif}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+section[id],div[id],main[id]{scroll-margin-top:var(--head-h)}
+body{
+  margin:0;background:var(--ivory);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.7;font-weight:400;letter-spacing:.005em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  padding-top:var(--head-h);
+  overflow-x:hidden;
+}
+body.locked{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font-family:inherit;color:inherit}
+h1,h2,h3,p,figure,ol,ul,dl,dd{margin:0}
+ol,ul{padding:0;list-style:none}
+address{font-style:normal}
+::selection{background:var(--ink);color:var(--ivory)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+[hidden]{display:none !important}
+
+.container{width:min(100% - 48px, var(--container));margin-inline:auto}
+@media (max-width:600px){ .container{width:calc(100% - 40px)} }
+
+/* ---------------- shared type ---------------- */
+.eyebrow{
+  font-size:10.5px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--muted);line-height:1.5;
+}
+.sec-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin-bottom:clamp(24px,2.6vw,34px)}
+.sec-title{
+  font-family:var(--serif-cjk);font-weight:400;
+  font-size:clamp(25px,2.3vw,34px);line-height:1.3;letter-spacing:.02em;
+  color:var(--ink);word-break:keep-all;
+}
+html[lang="en"] .sec-title{font-family:var(--serif-en);font-weight:400;font-size:clamp(30px,2.8vw,40px);line-height:1.12;letter-spacing:0}
+.ul-link{
+  display:inline-block;font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--ink);text-decoration:none;padding-bottom:7px;border-bottom:1px solid currentColor;
+  line-height:1.4;transition:opacity .25s var(--ease);
+}
+.ul-link:hover{opacity:.6}
+.sec-more{display:flex;justify-content:center;margin-top:clamp(28px,3vw,42px)}
+.section{padding-block:clamp(52px,5vw,72px)}
+
+/* ---------------- HEADER (fixed 64 · 1fr auto 1fr) ---------------- */
+.site-header{
+  position:fixed;top:0;left:0;right:0;height:var(--head-h);z-index:200;
+  background:rgba(247,243,236,.9);
+  -webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);
+  border-bottom:1px solid var(--line-2);
+  transition:background .3s var(--ease),border-color .3s var(--ease);
+}
+.site-header.scrolled{background:rgba(247,243,236,.97);border-bottom-color:var(--line)}
+.hdr{height:var(--head-h);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:12px}
+.hdr-left{justify-self:start;display:flex;align-items:center;gap:clamp(14px,2.1vw,30px);min-width:0}
+.hdr-nav{display:flex;align-items:center;gap:clamp(14px,2.1vw,30px)}
+.hdr-nav a{
+  font-size:10.5px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--ink);text-decoration:none;padding:7px 0;border-bottom:1px solid transparent;
+  transition:border-color .25s var(--ease),opacity .25s var(--ease);white-space:nowrap;
+}
+.hdr-nav a:hover{border-bottom-color:var(--ink)}
+.hdr-nav a[aria-current="page"]{border-bottom-color:var(--ink)}
+.hdr-brand{justify-self:center;display:block;line-height:0}
+.hdr-brand img{height:34px;width:auto;display:block}
+.hdr-right{justify-self:end;display:flex;align-items:center;gap:6px}
+.lang-wrap{position:relative;display:inline-flex;align-items:center}
+.lang-wrap::after{
+  content:"";position:absolute;right:7px;top:50%;width:6px;height:6px;
+  border-right:1.2px solid var(--ink);border-bottom:1.2px solid var(--ink);
+  transform:translateY(-72%) rotate(45deg);pointer-events:none;
+}
+.lang-select{
+  -webkit-appearance:none;appearance:none;border:0;background:transparent;
+  font-family:inherit;font-size:10.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--ink);padding:9px 20px 9px 6px;cursor:pointer;line-height:1.2;
+}
+.lang-select option{letter-spacing:0;font-size:13px;text-transform:none;color:#1F1C19;background:#FCFBF8}
+.menu-btn{
+  display:none;appearance:none;border:0;background:transparent;padding:10px 8px 10px 0;cursor:pointer;
+  width:40px;height:40px;align-items:center;justify-content:flex-start;
+}
+.menu-btn i{display:block;width:20px;height:1.5px;background:var(--ink);position:relative}
+.menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0;width:20px;height:1.5px;background:var(--ink)}
+.menu-btn i::before{top:-6px}
+.menu-btn i::after{top:6px}
+
+/* mobile menu */
+.mobile-menu{
+  position:fixed;inset:var(--head-h) 0 0 0;z-index:190;background:var(--ivory);
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:20px 24px 36px;opacity:0;visibility:hidden;transform:translateY(-6px);
+  transition:opacity .3s var(--ease),transform .3s var(--ease),visibility 0s linear .3s;
+}
+.mobile-menu.open{opacity:1;visibility:visible;transform:none;transition:opacity .3s var(--ease),transform .3s var(--ease),visibility 0s}
+.mm-nav{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.mm-nav a{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding:20px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);
+  font-family:var(--serif-cjk);font-size:24px;letter-spacing:.04em;line-height:1.2;
+}
+html[lang="en"] .mm-nav a{font-family:var(--serif-en);font-size:28px}
+.mm-nav a small{font-family:var(--sans);font-size:10px;letter-spacing:.22em;color:var(--muted)}
+.mm-foot{text-align:center;font-size:11px;letter-spacing:.08em;color:var(--muted);display:flex;flex-direction:column;gap:8px}
+
+@media (max-width:880px){
+  .hdr-nav{display:none}
+  .menu-btn{display:inline-flex}
+  .hdr-brand img{height:28px}
+  .hdr{column-gap:4px}
+}
+
+/* ---------------- HERO (100vw full-bleed · 16:10 / 90vh) ---------------- */
+.hero{position:relative;width:100%;height:min(90vh,810px);min-height:560px;overflow:hidden;background:#2b2622}
+.hero-media{position:absolute;inset:0}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to top,rgba(18,15,12,.74) 0%,rgba(18,15,12,.44) 22%,rgba(18,15,12,0) 58%);
+}
+.hero-overlay{
+  position:absolute;left:0;right:0;bottom:0;z-index:2;color:#fff;
+  padding:0 24px clamp(40px,5.4vw,66px);
+  display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;
+  text-shadow:0 1px 22px rgba(0,0,0,.35);
+  animation:heroIn 1.1s var(--ease) both;
+}
+@keyframes heroIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero-eyebrow{font-size:10.5px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.9);line-height:1.5}
+.hero-title{
+  font-family:var(--serif-cjk);font-weight:400;font-size:clamp(29px,3.3vw,46px);line-height:1.22;
+  letter-spacing:.04em;color:#fff;text-shadow:0 1px 30px rgba(0,0,0,.3);
+}
+html[lang="en"] .hero-title{font-family:var(--serif-en);font-size:clamp(34px,4vw,54px);letter-spacing:.005em;line-height:1.1}
+.hero-link{
+  display:inline-block;font-size:11px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;
+  color:#fff;text-decoration:none;padding-bottom:7px;border-bottom:1px solid rgba(255,255,255,.9);
+  line-height:1.4;transition:opacity .25s var(--ease);
+}
+.hero-link:hover{opacity:.75}
+@media (max-width:767px){
+  .hero{height:520px;min-height:0}
+  .hero-media img{object-position:46% 32%}
+  .hero-overlay{padding-bottom:34px;gap:10px}
+  .hero-title{font-size:28px}
+  .hero-eyebrow{font-size:9.5px;letter-spacing:.26em}
+  .hero-link{font-size:10px;letter-spacing:.24em}
+}
+
+/* ---------------- 2x2 ENTRY TILES ---------------- */
+.tiles{padding-block:clamp(36px,3.2vw,46px)}
+.tile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,0.9vw,12px)}
+.tile{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:var(--greige);text-decoration:none;color:#fff}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
+.tile:hover img{transform:scale(1.035)}
+.tile::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to top,rgba(18,15,12,.62) 0%,rgba(18,15,12,.2) 42%,rgba(18,15,12,0) 74%);
+}
+.tile-label{
+  position:absolute;left:0;right:0;bottom:0;z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:7px;
+  padding:0 16px clamp(16px,2.1vw,30px);text-align:center;
+}
+.tile-cat{
+  font-family:var(--serif-cjk);font-weight:400;font-size:clamp(17px,2.1vw,30px);letter-spacing:.06em;line-height:1.15;color:#fff;
+  text-shadow:0 1px 18px rgba(0,0,0,.25);
+}
+html[lang="en"] .tile-cat{font-family:var(--serif-en);font-weight:400;font-size:clamp(20px,2.4vw,34px);letter-spacing:.03em}
+.tile-sub{
+  font-size:clamp(8.5px,0.78vw,10.5px);letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(255,255,255,.88);line-height:1.5;max-width:100%;
+}
+@media (max-width:600px){
+  .tile-label{gap:4px;padding:0 8px 14px}
+  .tile-sub{letter-spacing:.1em}
+}
+
+/* ---------------- PRODUCT GRID (4:5 fixed slots) ---------------- */
+.prod-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  column-gap:clamp(8px,1.1vw,16px);row-gap:clamp(24px,2.8vw,38px);
+}
+.card{display:flex;flex-direction:column;min-width:0}
+.card-media{
+  position:relative;display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;
+  background:var(--greige);overflow:hidden;cursor:pointer;border-radius:0;
+}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform 1.5s var(--ease)}
+.card:hover .card-media img{transform:scale(1.035)}
+.card-badge{
+  position:absolute;left:0;top:0;z-index:2;background:rgba(252,251,248,.92);color:var(--ink);
+  font-size:9px;font-weight:500;letter-spacing:.2em;padding:6px 9px 5px;line-height:1;text-transform:uppercase;
+}
+.card-body{padding-top:12px;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;min-width:0}
+.card-name{
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;
+  font-family:var(--serif-cjk);font-size:15.5px;font-weight:400;letter-spacing:.01em;line-height:1.45;
+  color:var(--ink);max-width:100%;word-break:keep-all;
+}
+html[lang="en"] .card-name{font-family:var(--sans);font-size:13.5px;font-weight:500;letter-spacing:.005em;line-height:1.55}
+.card-meta{
+  display:flex;align-items:center;justify-content:center;gap:9px;max-width:100%;
+  font-size:9.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);line-height:1.5;
+  white-space:nowrap;
+}
+.card-meta .sep{width:1px;height:9px;background:var(--line)}
+.card-store{
+  display:inline-block;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line);
+  padding-bottom:2px;letter-spacing:.16em;transition:border-color .25s var(--ease),color .25s var(--ease);
+}
+.card-store:hover{color:var(--ink);border-bottom-color:var(--ink)}
+@media (max-width:880px){
+  .prod-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card-name{font-size:14px}
+  html[lang="en"] .card-name{font-size:12.5px}
+  .card-meta{letter-spacing:.14em;gap:7px}
+  .card-store{letter-spacing:.1em}
+}
+
+/* ---------------- LOOKBOOK MOSAIC (2-up + 3-up, counter) ---------------- */
+.lb-mosaic{
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:clamp(6px,0.9vw,12px);counter-reset:lb;
+}
+.lb-item{
+  position:relative;display:block;width:100%;padding:0;border:0;margin:0;background:var(--greige);
+  overflow:hidden;cursor:zoom-in;border-radius:0;counter-increment:lb;
+}
+.lb-item.r1{grid-column:span 3;aspect-ratio:3/2}
+.lb-item.r2{grid-column:span 2;aspect-ratio:1/1}
+.lb-item img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
+.lb-item:hover img{transform:scale(1.04)}
+.lb-item::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to top,rgba(18,15,12,.48) 0%,rgba(18,15,12,0) 40%);
+}
+.lb-cap{
+  position:absolute;left:clamp(10px,1.3vw,18px);bottom:clamp(8px,1.1vw,15px);z-index:2;
+  display:flex;gap:10px;align-items:baseline;color:#fff;max-width:calc(100% - 24px);
+  font-size:clamp(8px,0.75vw,10px);font-weight:500;letter-spacing:.2em;text-transform:uppercase;line-height:1.4;text-align:left;
+  white-space:nowrap;overflow:hidden;
+}
+.lb-cap > span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+@media (max-width:600px){
+  .lb-cap{left:8px;bottom:6px;gap:5px;font-size:8px;letter-spacing:.12em;max-width:calc(100% - 16px)}
+  .lb-item.r2 .lb-cap > span{display:none}
+}
+.lb-num{font-style:normal;color:rgba(255,255,255,.72)}
+.lb-num::before{content:"N°" counter(lb,decimal-leading-zero)}
+
+/* ---------------- STORY BAND ---------------- */
+.story{background:var(--story);padding-block:clamp(60px,6.2vw,90px)}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:center}
+.story-frame{position:relative;border:1px solid var(--line);padding:clamp(8px,0.9vw,14px);background:var(--story)}
+.story-frame img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 50%}
+.story-copy{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.story-rule{width:34px;height:1px;background:var(--ink);opacity:.5}
+.story-text{
+  font-size:clamp(14.5px,1.12vw,16px);line-height:1.95;color:var(--ink-2);word-break:keep-all;max-width:32em;
+}
+html[lang="en"] .story-text{font-family:var(--serif-en);font-size:clamp(17px,1.35vw,20px);line-height:1.55;letter-spacing:.005em}
+.story-cap{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);line-height:1.6}
+@media (max-width:880px){
+  .story-grid{grid-template-columns:1fr;gap:24px}
+}
+
+/* ---------------- B2B SLIM DARK BAND ---------------- */
+.b2b-band{background:var(--dark);color:var(--light);min-height:240px;display:flex;align-items:center;padding:40px 0}
+.b2b-band-inner{display:flex;flex-direction:column;align-items:center;gap:15px;text-align:center}
+.b2b-band img{height:30px;width:auto}
+.b2b-line{font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:rgba(245,240,230,.84);line-height:1.5}
+.b2b-band .ul-link{color:var(--light);font-size:10.5px}
+
+/* ---------------- FOOTER (centred · minimal) ---------------- */
+.site-footer{background:var(--ivory);border-top:1px solid var(--line);padding-top:clamp(50px,5.6vw,76px)}
+.foot-main{display:flex;flex-direction:column;align-items:center;gap:19px;text-align:center}
+.foot-logo{display:block;line-height:0}
+.foot-logo img{height:30px;width:auto}
+.foot-desc{font-size:12.5px;color:var(--ink-2);letter-spacing:.02em;line-height:1.6}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px clamp(16px,2.2vw,32px)}
+.foot-links a{
+  font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;
+  color:var(--ink);padding-bottom:4px;border-bottom:1px solid transparent;transition:border-color .25s var(--ease);line-height:1.5;
+}
+.foot-links a:hover{border-bottom-color:var(--ink)}
+.foot-addr{display:flex;flex-direction:column;gap:2px;margin-top:4px;font-size:11px;line-height:1.8;color:var(--muted);letter-spacing:.01em}
+.foot-bottom{margin-top:clamp(26px,3vw,36px);border-top:1px solid var(--line-2);padding-block:22px;text-align:center}
+.foot-bottom p{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);line-height:1.6}
+@media (max-width:600px){
+  .foot-links{gap:8px 16px}
+  .foot-links a{font-size:9px;letter-spacing:.14em}
+  .foot-addr{font-size:10px}
+  .foot-bottom p{font-size:8.5px;letter-spacing:.12em}
+}
+
+/* ---------------- SUB PAGE HEAD ---------------- */
+.page-head{padding-block:clamp(44px,4.6vw,64px) clamp(20px,2vw,28px);text-align:center}
+.page-head .eyebrow{display:block;margin-bottom:12px}
+.page-title{
+  font-family:var(--serif-cjk);font-weight:400;font-size:clamp(30px,3.2vw,46px);line-height:1.25;letter-spacing:.03em;color:var(--ink);
+}
+html[lang="en"] .page-title{font-family:var(--serif-en);font-size:clamp(38px,4vw,56px);letter-spacing:.005em;line-height:1.1}
+.page-desc{margin:14px auto 0;max-width:44em;font-size:clamp(13.5px,1vw,15px);line-height:1.85;color:var(--ink-2);word-break:keep-all}
+html[lang="en"] .page-desc{font-family:var(--serif-en);font-size:clamp(16px,1.25vw,18.5px);line-height:1.55}
+
+/* ---------------- COLLECTION PAGE ---------------- */
+.collection{padding-bottom:clamp(56px,6vw,88px)}
+.col-bar{
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding-block:16px;margin-bottom:clamp(26px,2.8vw,38px);
+}
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 8px;max-width:900px}
+.filter{
+  -webkit-appearance:none;appearance:none;border:1px solid transparent;background:transparent;
+  padding:8px 14px;font-family:inherit;font-size:10.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink-2);cursor:pointer;line-height:1.3;transition:color .25s,border-color .25s;
+}
+.filter:hover{color:var(--ink);border-color:var(--line)}
+.filter.is-active{color:var(--ink);border-color:var(--ink)}
+.filter .n{display:inline-block;margin-left:6px;font-size:9px;letter-spacing:.08em;color:var(--muted);vertical-align:1px}
+.col-count{font-size:10px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);line-height:1.5}
+.col-count b{font-weight:500;color:var(--ink)}
+.col-foot{display:flex;flex-direction:column;align-items:center;gap:18px;margin-top:clamp(36px,4vw,56px);text-align:center}
+.col-note{font-size:11.5px;color:var(--muted);letter-spacing:.02em;line-height:1.7}
+@media (max-width:600px){
+  .filter{padding:7px 10px;font-size:9.5px;letter-spacing:.14em}
+  .filters{gap:4px 4px}
+}
+
+/* ---------------- B2B PAGE ---------------- */
+.b2b-page{padding-bottom:clamp(56px,6vw,84px)}
+.terms-wrap{max-width:920px;margin-inline:auto;border-top:1px solid var(--ink)}
+.term{
+  display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:baseline;
+  padding:clamp(16px,1.6vw,22px) 4px;border-bottom:1px solid var(--line);
+}
+.term dt{font-size:10.5px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);line-height:1.6}
+.term dd{font-size:clamp(14.5px,1.15vw,16.5px);line-height:1.7;color:var(--ink);word-break:keep-all}
+html[lang="en"] .term dd{font-family:var(--serif-en);font-size:clamp(17px,1.35vw,20px);line-height:1.45}
+html[lang="en"] .term dt{letter-spacing:.18em}
+.b2b-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);max-width:920px;margin-inline:auto}
+.b2b-card{border:1px solid var(--line);background:var(--paper);padding:clamp(26px,2.8vw,40px) clamp(22px,2.4vw,36px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.b2b-kicker{font-size:9.5px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+.b2b-card h2{font-family:var(--serif-cjk);font-weight:400;font-size:clamp(19px,1.6vw,24px);line-height:1.35;letter-spacing:.02em;word-break:keep-all}
+html[lang="en"] .b2b-card h2{font-family:var(--serif-en);font-size:clamp(22px,1.9vw,28px)}
+.b2b-card ul{display:flex;flex-direction:column;gap:9px;margin-top:6px;width:100%}
+.b2b-card li{font-size:13px;line-height:1.65;color:var(--ink-2);word-break:keep-all;padding-top:9px;border-top:1px solid var(--line-2)}
+.b2b-contact{padding-block:clamp(40px,4.4vw,64px);border-top:1px solid var(--line);margin-top:clamp(40px,4.4vw,64px)}
+.b2b-contact-inner{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.contact-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1vw,14px);width:100%;margin-top:10px}
+.contact-card{
+  display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--ink);
+  border:1px solid var(--line);padding:20px 12px 18px;background:var(--paper);transition:border-color .25s var(--ease);
+  min-width:0;
+}
+.contact-card:hover{border-color:var(--ink)}
+.contact-card b{font-size:9.5px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.contact-card span{font-size:12px;line-height:1.5;word-break:break-all}
+html[lang="en"] .contact-card span{font-family:var(--sans);letter-spacing:.01em}
+.b2b-back{margin-top:14px}
+@media (max-width:767px){
+  .contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .b2b-two{grid-template-columns:1fr}
+  .term{grid-template-columns:1fr;gap:6px}
+}
+
+/* ---------------- PRODUCT MODAL ---------------- */
+.modal{position:fixed;inset:0;z-index:300;display:none}
+.modal.open{display:block}
+.modal-backdrop{position:absolute;inset:0;background:rgba(18,15,12,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.modal-panel{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(1080px,calc(100vw - 48px));max-height:min(86vh,780px);
+  display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);
+  background:var(--paper);color:var(--ink);overflow:hidden;
+  box-shadow:0 30px 80px rgba(0,0,0,.28);
+}
+.modal-close{
+  position:absolute;right:0;top:0;z-index:3;width:46px;height:46px;border:0;background:transparent;
+  font-size:17px;line-height:1;cursor:pointer;color:var(--ink);
+}
+.modal-media{position:relative;background:var(--greige);min-height:0}
+.modal-media img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover}
+.m-arrow{
+  position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;cursor:pointer;
+  background:rgba(252,251,248,.86);color:var(--ink);font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;
+  transition:background .25s;
+}
+.m-arrow:hover{background:#FCFBF8}
+.m-arrow.prev{left:10px}
+.m-arrow.next{right:10px}
+.modal-count{
+  position:absolute;left:12px;bottom:12px;background:rgba(252,251,248,.86);padding:5px 8px;
+  font-size:9.5px;font-weight:500;letter-spacing:.18em;color:var(--ink-2);line-height:1;
+}
+.modal-info{padding:clamp(26px,3vw,46px) clamp(22px,2.6vw,40px) clamp(24px,2.4vw,34px);display:flex;flex-direction:column;align-items:flex-start;gap:9px;overflow:auto}
+.modal-title{font-family:var(--serif-cjk);font-weight:400;font-size:clamp(21px,2vw,28px);line-height:1.3;letter-spacing:.02em;margin-top:4px}
+html[lang="en"] .modal-title{font-family:var(--serif-en);font-size:clamp(26px,2.3vw,34px)}
+.modal-sub{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.5}
+.modal-desc{font-size:13.5px;line-height:1.85;color:var(--ink-2);margin-top:8px;word-break:keep-all}
+html[lang="en"] .modal-desc{font-family:var(--serif-en);font-size:16.5px;line-height:1.5}
+.modal-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.modal-tags li{font-size:9.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--line);padding:5px 9px;line-height:1.3}
+.btn-solid{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 24px;margin-top:12px;
+  background:var(--ink);color:var(--ivory);text-decoration:none;
+  font-size:10.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;line-height:1.4;
+  transition:opacity .25s var(--ease);border-radius:0;
+}
+.btn-solid:hover{opacity:.85}
+.modal-note{font-size:10.5px;color:var(--muted);line-height:1.6;letter-spacing:.01em}
+@media (max-width:767px){
+  .modal-panel{grid-template-columns:1fr;grid-template-rows:auto auto;max-height:92vh;overflow:auto;width:calc(100vw - 28px)}
+  .modal-media img{aspect-ratio:4/5;height:auto;max-height:52vh;object-fit:contain;background:var(--greige)}
+  .modal-info{overflow:visible}
+}
+
+/* ---------------- LOOKBOOK LIGHTBOX ---------------- */
+.lightbox{position:fixed;inset:0;z-index:310;display:none}
+.lightbox.open{display:block}
+.lightbox-backdrop{position:absolute;inset:0;background:rgba(14,12,10,.95)}
+.lb-stage{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:56px 24px 26px}
+.lb-stage img{max-width:min(1180px,100%);max-height:calc(100vh - 150px);width:auto;height:auto;object-fit:contain}
+.lb-bar{display:flex;align-items:center;gap:22px;color:#F5F0E6}
+.lb-cap2{display:flex;align-items:baseline;gap:12px;font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:rgba(245,240,230,.86);line-height:1.5}
+.lb-nav{display:flex;align-items:center;gap:14px}
+.lb-nav button,.lb-close{
+  -webkit-appearance:none;appearance:none;border:1px solid rgba(245,240,230,.34);background:transparent;color:#F5F0E6;
+  width:38px;height:38px;cursor:pointer;font-size:14px;line-height:1;display:inline-flex;align-items:center;justify-content:center;
+  transition:border-color .25s,background .25s;
+}
+.lb-nav button:hover,.lb-close:hover{background:rgba(245,240,230,.12);border-color:rgba(245,240,230,.7)}
+.lb-count{font-size:10.5px;letter-spacing:.2em;color:rgba(245,240,230,.78);min-width:62px;text-align:center}
+.lb-close{position:absolute;right:20px;top:18px;z-index:2}
+
+/* reduced motion */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition-duration:.01ms !important;animation-duration:.01ms !important}
+}
+
+</style>
+</head>
+<body data-page="collection">
+<header class="site-header" id="header">
+  <div class="container hdr">
+    <div class="hdr-left">
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileMenu" data-i18n-aria="menu.open"><i aria-hidden="true"></i></button>
+      <nav class="hdr-nav" aria-label="주 메뉴" data-i18n-aria="nav.aria">
+        <a href="index.html#lookbook">LOOKBOOK</a>
+        <a href="collection.html" aria-current="page">COLLECTION</a>
+        <a href="index.html#story">STORY</a>
+        <a href="b2b.html">B2B</a>
+      </nav>
+    </div>
+    <a class="hdr-brand" href="index.html" aria-label="뿌니도래 Pet Boutique — Home">
+      <img src="assets/logo/punidorae_logo_centered_charcoal.svg" width="2239" height="984" alt="뿌니도래 Pet Boutique">
+    </a>
+    <div class="hdr-right">
+      <span class="lang-wrap">
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="kr">KR</option>
+          <option value="en">EN</option>
+          <option value="ja">JA</option>
+          <option value="tw">TW</option>
+          <option value="cn">CN</option>
+        </select>
+      </span>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <nav class="mm-nav" aria-label="Mobile">
+      <a href="index.html#lookbook"><span>LOOKBOOK</span><small>01</small></a>
+      <a href="collection.html"><span>COLLECTION</span><small>02</small></a>
+      <a href="index.html#story"><span>STORY</span><small>03</small></a>
+      <a href="b2b.html"><span>B2B</span><small>04</small></a>
+  </nav>
+  <div class="mm-foot">
+    <p>Instagram @pppunidorae</p>
+    <p>younn89688@gmail.com</p>
+  </div>
+</div>
+
+<main>
+<header class="page-head">
+  <div class="container">
+    <p class="eyebrow" data-i18n="col.eyebrow">COLLECTION</p>
+    <h1 class="page-title" data-i18n="col.title">컬렉션</h1>
+    <p class="page-desc" data-i18n="col.desc">한 벌씩 손으로 지은 66점. 카테고리를 고르고, 이미지를 누르면 크게 볼 수 있습니다.</p>
+  </div>
+</header>
+
+<section class="collection" aria-label="Collection">
+  <div class="container">
+    <div class="col-bar">
+      <div class="filters" id="filters" role="tablist" aria-label="카테고리 필터" data-i18n-aria="filter.aria"></div>
+      <p class="col-count"><b id="colNum">66</b> <span data-i18n="col.pieces">점</span></p>
+    </div>
+    <div class="prod-grid" id="productGrid"></div>
+    <div class="col-foot">
+      <p class="col-note" data-i18n="col.note">재고와 상세 사이즈는 스마트스토어에서 확인해 주세요.</p>
+      <a class="ul-link" href="https://smartstore.naver.com/pppunidorea" target="_blank" rel="noopener"><span data-i18n="col.store">스마트스토어 전체 보기</span> <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container foot-main">
+    <a class="foot-logo" href="index.html" aria-label="뿌니도래 Pet Boutique"><img src="assets/logo/punidorae_logo_centered_charcoal.svg" width="2239" height="984" alt="뿌니도래 Pet Boutique" loading="lazy"></a>
+    <p class="foot-desc" data-i18n="footer.desc">경남 양산에서, 한 벌씩 손바느질합니다.</p>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="collection.html">COLLECTION</a>
+      <a href="index.html#lookbook">LOOKBOOK</a>
+      <a href="b2b.html">B2B</a>
+      <a href="https://smartstore.naver.com/pppunidorea" target="_blank" rel="noopener">SMART STORE ↗</a>
+      <a href="https://www.instagram.com/pppunidorae/" target="_blank" rel="noopener">INSTAGRAM @PPPUNIDORAE ↗</a>
+      <a href="https://www.youtube.com/@pppunidorae" target="_blank" rel="noopener">YOUTUBE @PPPUNIDORAE ↗</a>
+    </nav>
+    <address class="foot-addr">
+      <span>경상남도 양산시 물금읍 백호2길 18-17, 1층</span>
+      <span lang="en">1F, 18-17 Baekho 2-gil, Mulgeum-eup, Yangsan-si, Gyeongsangnam-do, Korea</span>
+    </address>
+  </div>
+  <div class="container foot-bottom"><p>© 2026 뿌니도래 · PUNIDORAE — Handmade in Yangsan, Korea</p></div>
+</footer>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button type="button" class="modal-close" data-close aria-label="닫기" data-i18n-aria="modal.close">✕</button>
+    <figure class="modal-media">
+      <img id="modalImg" src="assets/products/p-modette-dress.jpg" alt="">
+      <span class="modal-count" id="modalCount">01 / 8</span>
+      <button type="button" class="m-arrow prev" id="modalPrev" aria-label="이전" data-i18n-aria="modal.prev">←</button>
+      <button type="button" class="m-arrow next" id="modalNext" aria-label="다음" data-i18n-aria="modal.next">→</button>
+    </figure>
+    <div class="modal-info">
+      <p class="eyebrow" id="modalCat">DRESS</p>
+      <h2 class="modal-title" id="modalTitle">모데뜨 드레스</h2>
+      <p class="modal-sub" id="modalSub">Modette Dress</p>
+      <p class="modal-desc" id="modalDesc"></p>
+      <ul class="modal-tags" id="modalTags"></ul>
+      <a class="btn-solid" id="modalLink" href="https://smartstore.naver.com/pppunidorea/products/13895001169" target="_blank" rel="noopener"><span data-i18n="modal.link">스마트스토어에서 가격·구매 보기</span></a>
+      <p class="modal-note" id="modalNote" data-i18n="modal.note">실제 재고·사이즈는 스마트스토어에서 확인해 주세요.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   PUNIDORAE v3 — shared runtime
+   data-injected by src/build.py: I18N · PRODUCTS · SITE
+   ============================================================ */
+var T = {"meta.index.title":{"kr":"뿌니도래 — 핸드메이드 펫 부티크 · 양산","en":"PUNIDORAE — Handmade Pet Boutique · Yangsan, Korea","ja":"プニドレ — ハンドメイド・ペットブティック · 韓国梁山","tw":"뿌니도래 — 手工寵物精品 · 韓國梁山","cn":"뿌니도래 — 手工宠物精品 · 韩国梁山"},"meta.index.desc":{"kr":"경남 양산에서 한 벌씩 손으로 짓는 강아지 옷, 뿌니도래. 겨울 화보, 컬렉션 66점, 도매 안내.","en":"Handmade dog clothing, sewn one piece at a time in Yangsan, Korea. Lookbook, 66-piece collection and wholesale.","ja":"韓国・梁山で一着ずつ手仕立てする犬服ブランド、プニドレ。ホリデールックブック、66点のコレクション、卸売のご案内。","tw":"在韓國梁山一件一件親手縫製的狗狗服飾品牌 뿌니도래。冬季型錄、66 件系列與批發資訊。","cn":"在韩国梁山一件一件亲手缝制的狗狗服饰品牌 뿌니도래。冬季图册、66 件系列与批发资讯。"},"meta.collection.title":{"kr":"컬렉션 — 뿌니도래","en":"Collection — PUNIDORAE","ja":"コレクション — プニドレ","tw":"系列 — 뿌니도래","cn":"系列 — 뿌니도래"},"meta.collection.desc":{"kr":"뿌니도래 컬렉션 66점 — 드레스, 바디수트, 아우터, 탑. 스마트스토어 구매 링크.","en":"The full PUNIDORAE collection — 66 pieces: dresses, bodysuits, outerwear and tops, linked to our Smart Store.","ja":"プニドレのコレクション66点 — ドレス、ボディスーツ、アウター、トップス。スマートストアへのリンク付き。","tw":"뿌니도래 系列 66 件 — 洋裝、連身衣、外套、上衣，附智慧商店連結。","cn":"뿌니도래 系列 66 件 — 连衣裙、连体衣、外套、上衣，附智能商店链接。"},"meta.b2b.title":{"kr":"도매 · 에디토리얼 협업 — 뿌니도래","en":"Wholesale & Editorial — PUNIDORAE","ja":"卸売・エディトリアル — プニドレ","tw":"批發・形象合作 — 뿌니도래","cn":"批发・形象合作 — 뿌니도래"},"meta.b2b.desc":{"kr":"뿌니도래 도매 조건 — 첫 거래 15피스, 정가 대비 30% 할인, 제작 약 2주. 편집샵·펫 부티크·에디토리얼 협업 안내.","en":"PUNIDORAE wholesale terms — first order 15 pieces, 30% off retail, approx. 2 weeks lead time. Select shops, pet boutiques and editorial collaborations.","ja":"プニドレの卸売条件 — 初回15ピース、定価の30%オフ、製作約2週間。セレクトショップ・ペットブティック・エディトリアル合作のご案内。","tw":"뿌니도래 批發條件 — 首次交易 15 件、定價 30% 折扣、製作約 2 週。選物店・寵物精品店・形象合作說明。","cn":"뿌니도래 批发条件 — 首次交易 15 件、定价 30% 折扣、制作约 2 周。买手店・宠物精品店・形象合作说明。"},"hero.eyebrow":{"kr":"HOLIDAY 2026 — CAMPAIGN N°01","en":"HOLIDAY 2026 — CAMPAIGN N°01","ja":"HOLIDAY 2026 — キャンペーン N°01","tw":"HOLIDAY 2026 — 形象 N°01","cn":"HOLIDAY 2026 — 形象 N°01"},"hero.title":{"kr":"한 겨울의 옷장","en":"A Winter Wardrobe","ja":"冬のワードローブ","tw":"冬日衣櫥","cn":"冬日衣橱"},"hero.link":{"kr":"EXPLORE LOOKBOOK →","en":"EXPLORE LOOKBOOK →","ja":"EXPLORE LOOKBOOK →","tw":"EXPLORE LOOKBOOK →","cn":"EXPLORE LOOKBOOK →"},"hero.alt":{"kr":"크리스마스 트리 앞, 레드·그린 타탄 세트를 입고 앉아 있는 쌍둥이 비숑","en":"Twin bichons in red and green tartan sets seated in front of a Christmas tree","ja":"クリスマスツリーの前で赤と緑のタータンを着て座る双子のビション","tw":"聖誕樹前，穿著紅綠格紋套裝坐著的雙胞胎比熊","cn":"圣诞树前，穿着红绿格纹套装坐着的双胞胎比熊"},"tile.dress":{"kr":"레이스 · 타탄 · 트위드","en":"Lace · Tartan · Tweed","ja":"レース・タータン・ツイード","tw":"蕾絲・格紋・粗花呢","cn":"蕾丝・格纹・粗花呢"},"tile.bodysuit":{"kr":"한 벌로 완성되는 하루","en":"All-in-one everyday","ja":"これ一枚で完成する毎日","tw":"一件完成的日常","cn":"一件完成的日常"},"tile.outer":{"kr":"가디건 · 베스트 · 망토","en":"Cardigans · Vests · Capes","ja":"カーディガン・ベスト・ケープ","tw":"針織・背心・披肩","cn":"开衫・背心・披风"},"tile.top":{"kr":"프릴 · 티셔츠 · 니트","en":"Frills · Tees · Knits","ja":"フリル・Tシャツ・ニット","tw":"荷葉邊・T恤・針織","cn":"荷叶边・T恤・针织"},"tile.alt.dress":{"kr":"테이블 위에 나란히 놓인 블랙과 화이트 레이스 원피스","en":"Black and white lace dresses laid side by side on a table","ja":"テーブルに並べて置かれた黒と白のレースワンピース","tw":"並排放在桌上的黑色與白色蕾絲洋裝","cn":"并排放在桌上的黑色与白色蕾丝连衣裙"},"tile.alt.bodysuit":{"kr":"붉은 테두리 의자 위, 크림빛 올인원을 입은 비숑","en":"A bichon in a cream onesie on a red-framed chair","ja":"赤い縁の椅子の上、クリーム色のワンピースを着たビション","tw":"紅框椅上，穿著奶油色連身衣的比熊","cn":"红框椅上，穿着奶油色连体衣的比熊"},"tile.alt.outer":{"kr":"그린과 브라운 코트를 입고 바구니 곁에 나란히 앉은 두 아이","en":"Two dogs in green and brown coats seated beside a wicker basket","ja":"緑とブラウンのコートを着てバスケットの横に並ぶ二匹","tw":"穿著綠與棕外套、並肩坐在藤籃旁的兩隻狗狗","cn":"穿着绿与棕外套、并肩坐在藤篮旁的两只狗狗"},"tile.alt.top":{"kr":"크리스마스 트리 앞, 그린 벨벳 상의와 타탄 치마","en":"A green velvet top and tartan skirt beside a Christmas tree","ja":"クリスマスツリーの前の緑のベルベットトップスとタータンスカート","tw":"聖誕樹前的綠色天鵝絨上衣與格紋裙","cn":"圣诞树前的绿色天鹅绒上衣与格纹裙"},"cat.dress":{"kr":"드레스","en":"DRESS","ja":"ドレス","tw":"洋裝","cn":"连衣裙"},"cat.bodysuit":{"kr":"바디수트","en":"BODYSUIT","ja":"ボディスーツ","tw":"連身衣","cn":"连体衣"},"cat.outer":{"kr":"아우터","en":"OUTER","ja":"アウター","tw":"外套","cn":"外套"},"cat.top":{"kr":"상의","en":"TOP","ja":"トップス","tw":"上衣","cn":"上衣"},"cat.etc":{"kr":"소품","en":"ACCESSORY","ja":"アクセサリー","tw":"配件","cn":"配件"},"filter.all":{"kr":"전체","en":"ALL","ja":"すべて","tw":"全部","cn":"全部"},"filter.dress":{"kr":"드레스","en":"DRESS","ja":"ドレス","tw":"洋裝","cn":"连衣裙"},"filter.bodysuit":{"kr":"바디수트","en":"BODYSUIT","ja":"ボディスーツ","tw":"連身衣","cn":"连体衣"},"filter.outer":{"kr":"아우터","en":"OUTER","ja":"アウター","tw":"外套","cn":"外套"},"filter.top":{"kr":"탑 · 티셔츠","en":"TOP","ja":"トップス","tw":"上衣","cn":"上衣"},"filter.etc":{"kr":"기타","en":"ACCESSORIES","ja":"その他","tw":"配件","cn":"配件"},"filter.aria":{"kr":"카테고리 필터","en":"Category filter","ja":"カテゴリーフィルター","tw":"類別篩選","cn":"类别筛选"},"loved.eyebrow":{"kr":"N°01 — MOST LOVED","en":"N°01 — MOST LOVED","ja":"N°01 — MOST LOVED","tw":"N°01 — MOST LOVED","cn":"N°01 — MOST LOVED"},"loved.title":{"kr":"가장 사랑받는 옷","en":"Most Loved","ja":"最も愛される服","tw":"最受喜愛的衣裳","cn":"最受喜爱的衣裳"},"loved.all":{"kr":"VIEW ALL 66 PIECES →","en":"VIEW ALL 66 PIECES →","ja":"VIEW ALL 66 PIECES →","tw":"VIEW ALL 66 PIECES →","cn":"VIEW ALL 66 PIECES →"},"look.eyebrow":{"kr":"N°02 — LOOKBOOK","en":"N°02 — LOOKBOOK","ja":"N°02 — LOOKBOOK","tw":"N°02 — LOOKBOOK","cn":"N°02 — LOOKBOOK"},"look.title":{"kr":"겨울 화보","en":"The Holiday Lookbook","ja":"ホリデールックブック","tw":"冬季型錄","cn":"冬季图册"},"look.a1":{"kr":"햇살 드는 창가 테이블 위, 책과 함께 앉은 크림 니트의 두 아이","en":"Two small dogs in cream knits on a sunlit wooden table beside a stack of books","ja":"日差しの差す窓辺のテーブルで、本のそばに座るクリームニットの二人","tw":"陽光窗邊的木桌上，與書本相伴的奶油針織兩個孩子","cn":"阳光窗边的木桌上，与书本相伴的奶油针织两个孩子"},"look.a2":{"kr":"회색 트위드 세트를 입은 쌍둥이 비숑을 위에서 내려다본 화보","en":"Overhead view of the twin bichons in grey tweed sets on a stone floor","ja":"グレーツイードを着た双子のビションを見下ろす構図","tw":"俯拍穿著灰色斜紋軟呢套裝的雙胞胎比熊","cn":"俯拍穿着灰色粗花呢套装的双胞胎比熊"},"look.a3":{"kr":"벽난로 선반 위 세 개의 마네킹 — 화이트 레이스, 블랙 트위드, 체크 스커트","en":"Three dress forms on a white mantel: white lace, black tweed, and a gingham skirt","ja":"白いマントルピースに並ぶ3体のトルソー — 白レース、黒ツイード、チェックスカート","tw":"壁爐架上三個服裝模特兒 — 白色蕾絲、黑色斜紋軟呢、格紋裙","cn":"壁炉架上三个服装人台 — 白色蕾丝、黑色粗花呢、格纹裙"},"look.a4":{"kr":"창가에서 꽃바구니 곁에 앉은 두 아이 — 블랙 트리밍 트위드 세트","en":"The two at a window beside a basket of flowers, in black-trimmed tweed sets","ja":"窓辺で花籠のそばに座る二人 — 黒トリミングのツイード","tw":"在窗邊花籃旁坐著的兩個孩子 — 黑色滾邊斜紋軟呢套裝","cn":"在窗边花篮旁坐着的两个孩子 — 黑色滚边粗花呢套装"},"look.a5":{"kr":"카페 앞 선반에 나란히 앉은 회색 트위드 세트의 쌍둥이 비숑과 흰 꽃","en":"Twin bichons in grey tweed sitting on a café ledge beside white flowers","ja":"カフェの前で白い花の横に並んで座るグレーツイードの双子","tw":"並肩坐在咖啡店窗台、身旁是白色花束的灰色斜紋軟呢雙胞胎","cn":"并肩坐在咖啡店窗台、身旁是白色花束的灰色粗花呢双胞胎"},"story.eyebrow":{"kr":"N°03 — BRAND STORY","en":"N°03 — BRAND STORY","ja":"N°03 — BRAND STORY","tw":"N°03 — BRAND STORY","cn":"N°03 — BRAND STORY"},"story.title":{"kr":"뿌니와 도래의 이름으로","en":"In the Name of Bbuni and Dorae","ja":"プニとドレの名のもとに","tw":"以 Puni 與 Dorae 之名","cn":"以 Puni 与 Dorae 之名"},"story.copy":{"kr":"경남 양산에서 한 사람이 한 벌씩 손으로 짓습니다. 많이 만들지 않아 한 벌 한 벌이 조금씩 다릅니다. 오래 입을수록 정이 가는 옷입니다.","en":"In Yangsan, every piece is sewn by hand, one at a time. We make only a few, so no two are quite alike — and the longer they are worn, the dearer they become.","ja":"慶南・梁山で、ひとりの手が一着ずつ縫い上げます。多くは作らないので、一着一着が少しずつ違います。長く着るほど愛着のわく服です。","tw":"在慶南梁山，由一雙手一件一件親手縫製。因為不大量製作，每一件都略有不同；穿得越久，越有感情。","cn":"在庆南梁山，由一双手一件一件亲手缝制。因为不大量制作，每一件都略有不同；穿得越久，越有感情。"},"story.cap":{"kr":"황동 불박 도장 — 뿌니도래","en":"Brass blind-embossed stamp — 뿌니도래","ja":"真鍮の空押しスタンプ — プニドレ","tw":"黃銅壓印印章 — 뿌니도래","cn":"黄铜压印印章 — 뿌니도래"},"story.alt":{"kr":"뿌니도래 황동 불박 도장과 종이에 찍힌 로고 — 뿌니 도래 Pet Boutique","en":"A brass stamp and its blind-embossed impression — 뿌니 도래 Pet Boutique","ja":"真鍮の焼き印と紙に浮かび上がったロゴ — 뿌니 도래 Pet Boutique","tw":"黃銅壓印印章與紙上壓出的標誌 — 뿌니 도래 Pet Boutique","cn":"黄铜压印印章与纸上压出的标志 — 뿌니 도래 Pet Boutique"},"b2b.line":{"kr":"국내외 도매 · 에디토리얼 협업","en":"Domestic & Overseas Wholesale · Editorial Collaborations","ja":"国内外卸売・エディトリアルコラボレーション","tw":"國內外批發・形象合作","cn":"国内外批发・形象合作"},"b2b.link":{"kr":"VIEW TERMS →","en":"VIEW TERMS →","ja":"VIEW TERMS →","tw":"VIEW TERMS →","cn":"VIEW TERMS →"},"footer.desc":{"kr":"경남 양산에서, 한 벌씩 손바느질합니다.","en":"Sewn by hand, one piece at a time, in Yangsan, Korea.","ja":"慶南・梁山で、一着ずつ手縫いしています。","tw":"在慶南梁山，一件一件親手縫製。","cn":"在庆南梁山，一件一件亲手缝制。"},"col.eyebrow":{"kr":"COLLECTION","en":"COLLECTION","ja":"COLLECTION","tw":"COLLECTION","cn":"COLLECTION"},"col.title":{"kr":"컬렉션","en":"The Collection","ja":"コレクション","tw":"系列","cn":"系列"},"col.desc":{"kr":"한 벌씩 손으로 지은 66점. 카테고리를 고르고, 이미지를 누르면 크게 볼 수 있습니다.","en":"Sixty-six pieces, sewn by hand one at a time. Choose a category, and tap any image to view it larger.","ja":"一着ずつ手縫いした66点。カテゴリーを選び、画像を押すと拡大表示できます。","tw":"一件一件親手縫製的 66 件作品。選擇類別，點擊圖片即可放大。","cn":"一件一件亲手缝制的 66 件作品。选择类别，点击图片即可放大。"},"col.pieces":{"kr":"점","en":"PIECES","ja":"点","tw":"件","cn":"件"},"col.note":{"kr":"재고와 상세 사이즈는 스마트스토어에서 확인해 주세요.","en":"Please check stock and sizing details in our Smart Store.","ja":"在庫・サイズの詳細はスマートストアにてご確認ください。","tw":"庫存與尺寸細節請以智慧商店頁面為準。","cn":"库存与尺码详情请以智慧商店页面为准。"},"col.store":{"kr":"스마트스토어 전체 보기","en":"Visit the Smart Store","ja":"スマートストアで見る","tw":"前往智慧商店","cn":"前往智慧商店"},"card.store":{"kr":"스마트스토어 ↗","en":"SMART STORE ↗","ja":"スマートストア ↗","tw":"智慧商店 ↗","cn":"智能商店 ↗"},"card.sold":{"kr":"품절","en":"SOLD OUT","ja":"完売","tw":"售罄","cn":"售罄"},"card.view":{"kr":"상세 보기","en":"VIEW DETAIL","ja":"詳細を見る","tw":"查看詳細","cn":"查看详情"},"modal.link":{"kr":"스마트스토어에서 가격·구매 보기","en":"View Price on Smart Store","ja":"スマートストアで価格・購入を見る","tw":"前往商店查看價格與購買","cn":"前往商店查看价格与购买"},"modal.note":{"kr":"실제 재고·사이즈는 스마트스토어에서 확인해 주세요.","en":"Stock and sizing are confirmed on our Smart Store.","ja":"在庫・サイズはスマートストアでご確認ください。","tw":"庫存與尺寸請以智慧商店為準。","cn":"库存与尺码请以智慧商店为准。"},"modal.close":{"kr":"닫기","en":"Close","ja":"閉じる","tw":"關閉","cn":"关闭"},"modal.prev":{"kr":"이전","en":"Previous","ja":"前へ","tw":"上一件","cn":"上一件"},"modal.next":{"kr":"다음","en":"Next","ja":"次へ","tw":"下一件","cn":"下一件"},"b2b.eyebrow":{"kr":"B2B — WHOLESALE","en":"B2B — WHOLESALE","ja":"B2B — WHOLESALE","tw":"B2B — WHOLESALE","cn":"B2B — WHOLESALE"},"b2b.title":{"kr":"도매 · 에디토리얼 협업","en":"Wholesale & Editorial Collaborations","ja":"卸売・エディトリアルコラボレーション","tw":"批發・形象合作","cn":"批发・形象合作"},"b2b.desc":{"kr":"해외·국내 편집샵과 펫 부티크를 위한 도매, 그리고 촬영 스튜디오·에디토리얼 협업을 진행합니다. 아래 도매 조건을 확인하시고 이메일이나 인스타그램 DM으로 문의해 주세요.","en":"We work with select shops and pet boutiques in Korea and overseas, and collaborate with photo studios on editorial shoots. Review the wholesale terms below and reach out by email or Instagram DM.","ja":"海外・国内のセレクトショップやペットブティックとの卸取引、また撮影スタジオ・エディトリアルとのコラボレーションを行っています。下記の卸売条件をご確認のうえ、メールまたは Instagram DM よりお問い合わせください。","tw":"我們與國內外的選物店、寵物精品店進行批發合作，也與攝影工作室展開形象拍攝合作。請確認以下批發條件後，透過電子郵件或 Instagram DM 與我們聯絡。","cn":"我们与国内外的买手店、宠物精品店开展批发合作，也与摄影工作室展开形象拍摄合作。请确认以下批发条件后，通过电子邮件或 Instagram DM 与我们联系。"},"b2b.c1t":{"kr":"도매 조건","en":"Wholesale Terms","ja":"卸売条件","tw":"批發條件","cn":"批发条件"},"b2b.t1k":{"kr":"최소 주문 수량 (MOQ)","en":"Minimum Order (MOQ)","ja":"最小注文数（MOQ）","tw":"最低訂購量（MOQ）","cn":"最低订购量（MOQ）"},"b2b.t1v":{"kr":"첫 거래 15피스 · 이후 조정 가능","en":"First order 15 pieces · adjustable thereafter","ja":"初回 15ピース・以降は調整可能","tw":"首次交易 15 件・之後可調整","cn":"首次交易 15 件・之后可调整"},"b2b.t2k":{"kr":"도매 조건","en":"Wholesale Price","ja":"卸売価格","tw":"批發價格","cn":"批发价格"},"b2b.t2v":{"kr":"정가 대비 30% 할인 · 사업자등록증 제시 필수","en":"30% off retail · business registration certificate required","ja":"定価の 30% オフ・事業者登録証の提示必須","tw":"定價 30% 折扣・須出示營業登記證","cn":"定价 30% 折扣・须出示营业执照"},"b2b.t3k":{"kr":"거래 방식","en":"Order Type","ja":"取引形態","tw":"交易方式","cn":"交易方式"},"b2b.t3v":{"kr":"도매 전용 · 위탁판매 불가","en":"Wholesale only · no consignment","ja":"卸売専用・委託販売不可","tw":"僅限批發・不可寄賣（委託販售）","cn":"仅限批发・不可寄售（委托代销）"},"b2b.t4k":{"kr":"해외 주문","en":"Overseas Orders","ja":"海外注文","tw":"海外訂單","cn":"海外订单"},"b2b.t4v":{"kr":"한국 배송대행지(배대지) 필수","en":"A Korean shipping forwarder is required","ja":"韓国の配送代行（転送業者）必須","tw":"須使用韓國轉運倉（集運代收）","cn":"须使用韩国转运仓（集运代收）"},"b2b.t5k":{"kr":"제작 기간","en":"Lead Time","ja":"製作期間","tw":"製作週期","cn":"制作周期"},"b2b.t5v":{"kr":"주문·입금 후 약 2주 (수량에 따라 상이)","en":"Approx. 2 weeks after order and payment (varies by quantity)","ja":"ご注文・ご入金後 約2週間（数量により異なります）","tw":"下單並付款後約 2 週（依數量而異）","cn":"下单并付款后约 2 周（依数量而异）"},"b2b.c2t":{"kr":"편집샵 · 펫 부티크 도매","en":"Select Shops & Pet Boutiques","ja":"セレクトショップ・ペットブティック卸売","tw":"選物店・寵物精品店批發","cn":"买手店・宠物精品店批发"},"b2b.c2b1":{"kr":"소량 도매 · 시즌 라인시트","en":"Small-batch wholesale · seasonal line sheet","ja":"小ロット卸・シーズンラインシート","tw":"小量批發・季節型錄","cn":"小批量批发・季刊画册"},"b2b.c2b2":{"kr":"시즌 컬렉션 우선 안내","en":"First look at each seasonal collection","ja":"シーズンコレクションの優先案内","tw":"優先通知每季新品","cn":"优先通知每季新品"},"b2b.c2b3":{"kr":"사이즈 · 구성 협의","en":"Sizing and assortment consultation","ja":"サイズ・構成の相談","tw":"尺寸與品項配置討論","cn":"尺寸与组合配置商谈"},"b2b.c2b4":{"kr":"해외 주문 · 한국 배송대행지(배대지) 이용","en":"Overseas orders · via a Korean shipping forwarder","ja":"海外注文・韓国の配送代行（転送業者）を利用","tw":"海外訂單・使用韓國轉運倉（集運代收）","cn":"海外订单・使用韩国转运仓（集运代收）"},"b2b.c3t":{"kr":"에디토리얼 · 스튜디오 협업","en":"Editorial & Studio Collaborations","ja":"エディトリアル・スタジオコラボ","tw":"形象拍攝・工作室合作","cn":"形象拍摄・工作室合作"},"b2b.c3b1":{"kr":"촬영 의상 협찬 · 대여","en":"Wardrobe loan for editorial shoots","ja":"撮影衣装の提供・レンタル","tw":"拍攝服裝贊助・租借","cn":"拍摄服装赞助・租借"},"b2b.c3b2":{"kr":"촬영 콘셉트에 맞는 의상 협의","en":"Wardrobe planned around your concept","ja":"撮影コンセプトに合わせた衣装のご相談","tw":"依拍攝概念討論服裝","cn":"依拍摄概念商讨服装"},"b2b.c3b3":{"kr":"시즌 신상 우선 안내","en":"Early access to new collections","ja":"新作の優先案内","tw":"優先通知新品系列","cn":"优先通知新品系列"},"b2b.c3b4":{"kr":"사이즈 · 콘셉트 상담","en":"Sizing and concept consultation","ja":"サイズ・コンセプトの相談","tw":"尺寸與概念諮詢","cn":"尺寸与概念咨询"},"b2b.contactEyebrow":{"kr":"BUYER INQUIRY","en":"BUYER INQUIRY","ja":"BUYER INQUIRY","tw":"BUYER INQUIRY","cn":"BUYER INQUIRY"},"b2b.contactTitle":{"kr":"바이어 문의","en":"Buyer Inquiry","ja":"バイヤーお問い合わせ","tw":"買家洽詢","cn":"买手咨询"},"b2b.back":{"kr":"← 홈으로","en":"← BACK TO HOME","ja":"← ホームへ","tw":"← 回到首頁","cn":"← 回到首页"},"b2b.linkEmail":{"kr":"이메일 보내기","en":"Send an email","ja":"メールを送る","tw":"寄送電子郵件","cn":"发送邮件"},"b2b.linkInsta":{"kr":"Instagram DM 열기","en":"Open Instagram DM","ja":"Instagram DM を開く","tw":"開啟 Instagram DM","cn":"打开 Instagram DM"},"b2b.linkYt":{"kr":"YouTube 채널","en":"YouTube Channel","ja":"YouTube チャンネル","tw":"YouTube 頻道","cn":"YouTube 频道"},"b2b.linkStore":{"kr":"스마트스토어","en":"Smart Store","ja":"スマートストア","tw":"智慧商店","cn":"智慧商店"},"b2b.wholesaleKicker":{"kr":"Wholesale — 01","en":"Wholesale — 01","ja":"Wholesale — 01","tw":"Wholesale — 01","cn":"Wholesale — 01"},"b2b.editorialKicker":{"kr":"Editorial & Studio — 02","en":"Editorial & Studio — 02","ja":"Editorial & Studio — 02","tw":"Editorial & Studio — 02","cn":"Editorial & Studio — 02"},"menu.open":{"kr":"메뉴 열기","en":"Open menu","ja":"メニューを開く","tw":"開啟選單","cn":"打开菜单"},"menu.close":{"kr":"메뉴 닫기","en":"Close menu","ja":"メニューを閉じる","tw":"關閉選單","cn":"关闭菜单"},"nav.aria":{"kr":"주 메뉴","en":"Primary","ja":"メインメニュー","tw":"主選單","cn":"主菜单"}};
+var PRODUCTS = [{"id":"moca-wool-vest","cat":"outer","kr":"모카울베스트","en":"Moca Wool Vest","img":"assets/products/p-moca-wool-vest.jpg","desc":{"kr":"그레이 컬러의 도톰한 울 베스트. 둥근 단추 여밈과 작은 포켓, 같은 계열의 울 모자와 매치하면 겨울 산책 룩이 완성됩니다.","en":"A thick gray wool vest with a rounded button front and a petite pocket — styled with a matching wool hat for winter walks.","ja":"グレーの厚手ウールベスト。丸いボタン留めと小さなポケット、同系のウール帽子と合わせれば冬の散歩服が完成します。","tw":"灰色厚實羊毛背心，圓扣門襟與小巧口袋，搭配同色系羊毛帽，冬日散步造型就此完成。","cn":"灰色厚实羊毛背心，圆扣门襟与小巧口袋，搭配同色系羊毛帽，冬日散步造型就此完成。"},"tags":{"kr":["겨울","울","베스트"],"en":["Winter","Wool","Vest"],"ja":["ウィンター","ウール","ベスト"],"tw":["冬季","羊毛","背心"],"cn":["冬季","羊毛","背心"]},"href":"https://smartstore.naver.com/pppunidorea/products/13931948463","sold":false},{"id":"pudri-jumper","cat":"outer","kr":"푸드리점퍼","en":"Poudri Jumper","img":"assets/products/p-pudri-jumper.jpg","desc":{"kr":"라벤더빛 폭신한 후드 점퍼. 보송보송한 털 소재에 검은 리본끈을 더해, 포근하고 사랑스러운 겨울 점퍼입니다.","en":"A lavender hooded jumper in soft, feathery fleece, finished with a little black ribbon tie — warm and sweet for winter.","ja":"ラベンダーのふわふわフードジャンパー。柔らかなファー素材に黒いリボンを添えた、温かく愛らしい冬の一着です。","tw":"薰衣草紫連帽毛絨外套，蓬鬆柔軟的毛料綴上黑色緞帶，溫暖又可愛的冬日單品。","cn":"薰衣草紫连帽毛绒外套，蓬松柔软的毛料缀上黑色缎带，温暖又可爱的冬日单品。"},"tags":{"kr":["겨울","퍼","점퍼"],"en":["Winter","Fur","Jumper"],"ja":["ウィンター","ファー","ジャンパー"],"tw":["冬季","毛絨","外套"],"cn":["冬季","毛绒","外套"]},"href":"https://smartstore.naver.com/pppunidorea/products/13931928495","sold":false},{"id":"bongbong","cat":"dress","kr":"봉봉 멜빵 치마","en":"Bongbong Suspender Skirt","img":"assets/products/p-bongbong-skirt.jpg","desc":{"kr":"네이비와 레드의 타탄 멜빵 치마. 그린 상의와 레드 오간자 소매를 함께 매치하면 홀리데이 시즌이 완성됩니다.","en":"A navy and red tartan suspender skirt. Wear it with the green top and red organza sleeves to finish the holiday look.","ja":"ネイビー×レッドのタータン柄サスペンダースカート。グリーンのトップスと赤いオーガンジーの袖を合わせれば、ホリデーシーズンの完成です。","tw":"海軍藍與紅色的蘇格蘭格紋吊帶裙，搭配綠色上衣與紅色歐根紗袖子，就是節慶季節的完美組合。","cn":"海军蓝与红色的苏格兰格纹吊带裙，搭配绿色上衣与红色欧根纱袖子，就是节庆季节的完美组合。"},"tags":{"kr":["타탄 체크","멜빵 치마","홀리데이 캡슐"],"en":["Tartan check","Suspender skirt","Holiday capsule"],"ja":["タータンチェック","サスペンダースカート","ホリデーカプセル"],"tw":["蘇格蘭格紋","吊帶裙","節慶膠囊"],"cn":["苏格兰格纹","吊带裙","节日胶囊"]},"href":"https://smartstore.naver.com/pppunidorea/products/13923898065","sold":false},{"id":"marybell","cat":"top","kr":"메리 벨 탑","en":"Mary Bell Top","img":"assets/products/p-mary-bell-top.jpg","desc":{"kr":"짙은 그린 컬러의 상의에 레드 오간자 프릴 소매를 더한 탑. 단독으로도, 멜빵 치마와 함께도 잘 어울립니다.","en":"A deep green top with red organza frill sleeves — lovely on its own or layered with the suspender skirt.","ja":"深いグリーンのトップスに、赤いオーガンジーのフリル袖を合わせた一着。単品でも、サスペンダースカートと合わせても素敵です。","tw":"深綠色上衣搭配紅色歐根紗荷葉袖，單穿或與吊帶裙搭配都好看。","cn":"深绿色上衣搭配红色欧根纱荷叶袖，单穿或与吊带裙搭配都好看。"},"tags":{"kr":["포레스트 그린","오간자 소매","홀리데이 캡슐"],"en":["Forest green","Organza sleeve","Holiday capsule"],"ja":["フォレストグリーン","オーガンジー袖","ホリデーカプセル"],"tw":["森林綠","歐根紗袖","節慶膠囊"],"cn":["森林绿","欧根纱袖","节日胶囊"]},"href":"https://smartstore.naver.com/pppunidorea/products/13923881173","sold":false},{"id":"modette","cat":"dress","kr":"모데뜨 드레스","en":"Modette Dress","img":"assets/products/p-modette-dress.jpg","desc":{"kr":"안개빛 블루 톤에 큰 오간자 리본을 얹은 레이어드 드레스. 겹겹의 프릴이 움직일 때마다 가볍게 흔들립니다.","en":"A misty blue layered dress finished with an oversized organza bow — softly tiered ruffles that sway with every step.","ja":"霞がかったブルーのレイヤードドレス。大きなオーガンジーのリボンと、重なるフリルが歩くたびに揺れます。","tw":"霧藍色的層次洋裝，胸前綴著大大的歐根紗蝴蝶結，層層荷葉邊隨步伐輕輕搖曳。","cn":"雾蓝色的层叠连衣裙，胸前缀着大大的欧根纱蝴蝶结，层层荷叶边随步伐轻轻摆动。"},"tags":{"kr":["오간자 리본","레이어드 프릴","겨울 컬렉션"],"en":["Organza bow","Layered ruffle","Winter"],"ja":["オーガンジーリボン","レイヤードフリル","ウィンター"],"tw":["歐根紗蝴蝶結","層疊荷葉邊","冬季"],"cn":["欧根纱蝴蝶结","层叠荷叶边","冬季"]},"href":"https://smartstore.naver.com/pppunidorea/products/13895001169","sold":false},{"id":"marron-latte-onepiece","cat":"bodysuit","kr":"마롱라떼 올인원","en":"Marron Latte Onesie","img":"assets/products/p-marron-latte-onepiece.jpg","desc":{"kr":"밤색 라떼처럼 따뜻한 크림 톤 올인원. 잔잔한 스캘럽 프릴과 단추 여밈으로 목과 다리를 편안하게 감싸 줍니다.","en":"A warm cream all-in-one, like a marron latte — soft scalloped frills and a buttoned back keep every walk comfortable.","ja":"マロンラテのように温かいクリーム色のオールインワン。さりげないスカラップフリルとボタン留めが、首まわりも脚まわりも優しく包みます。","tw":"像栗子拿鐵般溫暖的奶油色連身衣，細緻的波浪荷葉邊與鈕扣開合，讓毛孩穿得舒適自在。","cn":"像栗子拿铁般温暖的奶油色连身衣，细致的波浪荷叶边与纽扣开合，让毛孩穿得舒适自在。"},"tags":{"kr":["겨울","올인원","프릴"],"en":["Winter","All-in-one","Frill"],"ja":["ウィンター","オールインワン","フリル"],"tw":["冬季","連身衣","荷葉邊"],"cn":["冬季","连身衣","荷叶边"]},"href":"https://smartstore.naver.com/pppunidorea/products/13892440915","sold":false},{"id":"mood-night-onepiece","cat":"bodysuit","kr":"무드나잇 올인원","en":"Mood Night Onesie","img":"assets/products/p-mood-night-onepiece.jpg","desc":{"kr":"한밤중의 무드를 담은 블랙 올인원. 매트한 블랙 컬러에 포근한 프릴 마감으로 단정하면서도 부드러운 인상을 줍니다.","en":"A black all-in-one with a midnight mood — a matte black finish and soft frilled trims keep the look neat and gentle.","ja":"真夜中のムードをまとったブラックのオールインワン。マットな黒に柔らかなフリル仕上げで、すっきりと穏やかな印象です。","tw":"以午夜氛圍為靈感的黑色連身衣，霧面黑搭配柔軟荷葉邊收邊，俐落又溫柔。","cn":"以午夜氛围为灵感的黑色连身衣，雾面黑搭配柔软荷叶边收边，利落又温柔。"},"tags":{"kr":["겨울","올인원","블랙"],"en":["Winter","All-in-one","Black"],"ja":["ウィンター","オールインワン","ブラック"],"tw":["冬季","連身衣","黑色"],"cn":["冬季","连身衣","黑色"]},"href":"https://smartstore.naver.com/pppunidorea/products/13890318791","sold":false},{"id":"moneote-fur-dress","cat":"dress","kr":"모네뜨 퍼 원피스","en":"Moneote Fur Dress","img":"assets/products/p-moneote-fur-dress.jpg","desc":{"kr":"인스타그램에서 먼저 선보인 모네뜨 퍼 원피스. 회색 보아 퍼에 커다란 리본 소매를 더한, 포근하고 사랑스러운 겨울 원피스입니다.","en":"First introduced on Instagram — a grey boa-fur dress with oversized bow sleeves, warm and sweet for winter.","ja":"Instagramで先にご紹介したモネットファーワンピース。グレーのボアファーに大きなリボンの袖を合わせた、温かく愛らしい冬のワンピースです。","tw":"搶先在 Instagram 亮相的 Moneote 毛絨洋裝，灰色絨毛搭配大蝴蝶結袖，溫暖又可愛。","cn":"抢先在 Instagram 亮相的 Moneote 毛绒连衣裙，灰色绒毛搭配大蝴蝶结袖，温暖又可爱。"},"tags":{"kr":["겨울","퍼","원피스"],"en":["Winter","Fur","One-piece"],"ja":["ウィンター","ファー","ワンピース"],"tw":["冬季","毛絨","連身裙"],"cn":["冬季","毛绒","连身裙"]},"href":"https://www.instagram.com/pppunidorae/p/DgACqexRn4C/","sold":false},{"id":"brownie-bodysuit","cat":"bodysuit","kr":"브라우니 바디수트","en":"Brownie Bodysuit","img":"assets/products/p-brownie-bodysuit.jpg","desc":{"kr":"초콜릿 브라운과 딥 그린, 두 가지 컬러의 도트 바디수트. 목의 리본과 작은 포켓, 포근한 프릴이 사랑스러운 가을겨울 바디수트입니다.","en":"A dot-print bodysuit in chocolate brown and deep green, with a little neck ribbon, a pocket and warm frill trim.","ja":"チョコレートブラウンとディープグリーンのドット柄ボディスーツ。首元のリボンと小さなポケット、温かなフリルが愛らしい秋冬の一着です。","tw":"巧克力棕與深綠兩色圓點連身衣，領口緞帶、小口袋與暖呼呼的荷葉邊，可愛滿分。","cn":"巧克力棕与深绿两色圆点连体衣，领口缎带、小口袋与暖呼呼的荷叶边，可爱满分。"},"tags":{"kr":["가을·겨울","바디수트","도트"],"en":["Autumn–Winter","Bodysuit","Dot"],"ja":["秋冬","ボディスーツ","ドット"],"tw":["秋冬","連身衣","圓點"],"cn":["秋冬","连体衣","圆点"]},"href":"https://smartstore.naver.com/pppunidorea/products/13805399937","sold":false},{"id":"nudi-charmant-top","cat":"top","kr":"누디 샤르망 탑","en":"Nudi Charmant Top","img":"assets/products/p-nudi-charmant-top.jpg","desc":{"kr":"누드빛 레이스 캐미솔 탑. 섬세한 꽃 레이스와 검은 미니 리본이 은근하고 샤르망한 분위기를 냅니다.","en":"A nude-toned lace camisole with fine floral lace and tiny black ribbon bows — understated, charming and light.","ja":"ヌードカラーのレースキャミソール。繊細な花レースと小さな黒リボンが、控えめでシャルマンな雰囲気を添えます。","tw":"裸膚色蕾絲細肩帶上衣，細緻花蕾與黑色小蝴蝶結，低調又迷人。","cn":"裸肤色蕾丝细肩带上衣，细致花蕾与黑色小蝴蝶结，低调又迷人。"},"tags":{"kr":["봄·여름","레이스","나시"],"en":["Spring–Summer","Lace","Camisole"],"ja":["春夏","レース","キャミソール"],"tw":["春夏","蕾絲","細肩帶"],"cn":["春夏","蕾丝","细肩带"]},"href":"https://smartstore.naver.com/pppunidorea/products/13805040493","sold":false},{"id":"belle-check","cat":"dress","kr":"벨르 체크 드레스","en":"Belle Check Dress","img":"assets/products/p-belle-check-dress.jpg","desc":{"kr":"따뜻한 브라운 체크 조직에 커다란 리본을 더한 드레스. 가을 겨울 산책길에 잘 어울리는 빈티지 무드입니다.","en":"A warm brown check dress topped with a generous bow — a vintage mood for autumn and winter walks.","ja":"温かみのあるブラウンチェックのドレスに、大きなリボンを添えて。秋冬の散歩道に似合うヴィンテージムードです。","tw":"溫暖的棕色格紋洋裝，胸前繫上大大的蝴蝶結，散發適合秋冬散步的復古氣息。","cn":"温暖的棕色格纹连衣裙，胸前系上大大的蝴蝶结，散发适合秋冬散步的复古气息。"},"tags":{"kr":["브라운 체크","빅 리본","가을 · 겨울"],"en":["Brown check","Big bow","Autumn–Winter"],"ja":["ブラウンチェック","ビッグリボン","秋冬"],"tw":["棕色格紋","大蝴蝶結","秋冬"],"cn":["棕色格纹","大蝴蝶结","秋冬"]},"href":"https://smartstore.naver.com/pppunidorea/products/13804952098","sold":false},{"id":"coco-ribbon","cat":"dress","kr":"코코리본 드레스","en":"Coco Ribbon Dress","img":"assets/products/p-coco-ribbon-dress.jpg","desc":{"kr":"블랙 트위드 감성의 A라인 드레스. 화이트 배색 라인과 가슴의 리본, 소매 끝 검은 레이스가 고전적인 분위기를 더합니다.","en":"A black A-line dress with a tweed-like texture, white piping, a delicate chest ribbon and black lace cuffs — an old-world charm.","ja":"ブラックのツイード調Aラインドレス。白のパイピング、胸元のリボン、袖口の黒いレースがクラシックな雰囲気を添えます。","tw":"黑色粗花呢質感的 A 字洋裝，白色滾邊、胸前蝴蝶結與袖口黑色蕾絲，添上一抹古典氣息。","cn":"黑色粗花呢质感的 A 字连衣裙，白色滚边、胸前蝴蝶结与袖口黑色蕾丝，添上一抹古典气息。"},"tags":{"kr":["트위드 텍스처","레이스 소매","리본"],"en":["Tweed texture","Lace cuff","Ribbon"],"ja":["ツイード調","レース袖","リボン"],"tw":["粗花呢質感","蕾絲袖口","蝴蝶結"],"cn":["粗花呢质感","蕾丝袖口","蝴蝶结"]},"href":"https://smartstore.naver.com/pppunidorea/products/13804513477","sold":false},{"id":"petit-magnon-cardigan","cat":"outer","kr":"쁘띠마농 크롭 가디건","en":"Petit Marron Cropped Cardigan","img":"assets/products/p-petit-magnon-cardigan.jpg","desc":{"kr":"크롭 기장의 그레이 니트 가디건. 검은 단추와 밑단의 레이스, 포근한 볼륨감 있는 니트가 단품으로도 잘 어울립니다.","en":"A cropped gray knit cardigan with black buttons and a delicate lace hem — cosy and easy to wear on its own.","ja":"クロップ丈のグレーニットカーディガン。黒いボタンと裾のレース、ふっくらしたニットが一枚でもよく似合います。","tw":"短版灰色針織開襟外套，黑色鈕扣與下襬蕾絲，蓬鬆柔軟的針織單穿也好看。","cn":"短版灰色针织开襟外套，黑色纽扣与下摆蕾丝，蓬松柔软的针织单穿也好看。"},"tags":{"kr":["가을·겨울","니트","가디건"],"en":["Autumn–Winter","Knit","Cardigan"],"ja":["秋冬","ニット","カーディガン"],"tw":["秋冬","針織","開襟衫"],"cn":["秋冬","针织","开衫"]},"href":"https://smartstore.naver.com/pppunidorea/products/13803532244","sold":false},{"id":"la-petite","cat":"dress","kr":"라 쁘띠 드레스","en":"La Petite Dress","img":"assets/products/p-la-petite-dress.jpg","desc":{"kr":"아이보리 상의에 블랙 리본과 레이스 프릴 스커트를 맞춘 드레스. 단아한 대비가 사랑스럽습니다.","en":"An ivory bodice paired with a black ribbon and a lace frill skirt — a quiet, lovely contrast.","ja":"アイボリーの身頃に、黒のリボンとレースのフリルスカートを合わせたドレス。清楚なコントラストが愛らしい一着です。","tw":"象牙白上衣搭配黑色蝴蝶結與蕾絲荷葉裙，簡潔的對比格外可愛。","cn":"象牙白上衣搭配黑色蝴蝶结与蕾丝荷叶裙，简洁的对比格外可爱。"},"tags":{"kr":["아이보리 & 블랙","레이스 프릴","★ 5.0 · 리뷰 2"],"en":["Ivory & black","Lace frill","★ 5.0 · 2 reviews"],"ja":["アイボリー＆ブラック","レースフリル","★ 5.0・レビュー2"],"tw":["象牙白 & 黑","蕾絲荷葉邊","★ 5.0・2 則評價"],"cn":["象牙白 & 黑","蕾丝荷叶边","★ 5.0・2 条评价"]},"href":"https://smartstore.naver.com/pppunidorea/products/13803408287","sold":false},{"id":"rosy-tea-party-bodysuit","cat":"bodysuit","kr":"로지 티파티 바디수트","en":"Rosy Tea Party Bodysuit","img":"assets/products/p-rosy-tea-party-bodysuit.jpg","desc":{"kr":"아이보리 바탕에 작은 꽃 프린트, 핑크 프릴과 리본을 더한 바디수트. 티파티에 나온 듯 로지하고 사랑스러운 한 벌입니다.","en":"An ivory bodysuit scattered with tiny flowers, trimmed with pink frills and ribbon bows — rosy as an afternoon tea party.","ja":"アイボリー地に小花柄、ピンクのフリルとリボンを添えたボディスーツ。ティーパーティーのようなロージーで愛らしい一着です。","tw":"象牙白底綴滿小花印花，加上粉色荷葉邊與蝴蝶結，像午茶派對般甜美可人。","cn":"象牙白底缀满小花印花，加上粉色荷叶边与蝴蝶结，像午茶派对般甜美可人。"},"tags":{"kr":["봄·여름","바디수트","플라워"],"en":["Spring–Summer","Bodysuit","Floral print"],"ja":["春夏","ボディスーツ","花柄"],"tw":["春夏","連身衣","碎花"],"cn":["春夏","连体衣","碎花"]},"href":"https://smartstore.naver.com/pppunidorea/products/13733569937","sold":false},{"id":"ribbon-bear-bodysuit","cat":"bodysuit","kr":"리본 베어 바디수트","en":"Ribbon Bear Bodysuit","img":"assets/products/p-ribbon-bear-bodysuit.jpg","desc":{"kr":"블루 스트라이프에 곰돌이 프린트가 어우러진 바디수트. 옆선 리본과 앞면의 자수 라벨이 포인트입니다.","en":"A blue-striped bodysuit with a sweet bear print, side ribbon and embroidered front label.","ja":"ブルーストライプにくまさんのプリントを合わせたボディスーツ。サイドのリボンとフロントの刺しゅうラベルがポイントです。","tw":"藍色條紋搭配小熊印花的連身衣，側邊緞帶與前襟刺繡標為亮點。","cn":"蓝色条纹搭配小熊印花的连体衣，侧边缎带与前襟刺绣标为亮点。"},"tags":{"kr":["봄·여름","바디수트","스트라이프","★ 5.0 · 리뷰 1"],"en":["Spring–Summer","Bodysuit","Stripe","★ 5.0 · 1 reviews"],"ja":["春夏","ボディスーツ","ストライプ","★ 5.0・レビュー1"],"tw":["春夏","連身衣","條紋","★ 5.0・1 則評價"],"cn":["春夏","连体衣","条纹","★ 5.0・1 条评价"]},"href":"https://smartstore.naver.com/pppunidorea/products/13732055274","sold":false},{"id":"alice-dress","cat":"dress","kr":"앨리스 드레스","en":"Alice Dress","img":"assets/products/p-alice-dress.jpg","desc":{"kr":"레드 체크에 화이트 레이스 에이프런을 얹은 앨리스 무드 드레스. 동화 속 한 장면처럼 사랑스러운 한 벌입니다.","en":"An Alice-inspired dress in red check with a white lace apron — like a page from a storybook.","ja":"レッドチェックに白いレースのエプロンを合わせたアリス気分のドレス。童話の一ページのような可愛さです。","tw":"紅色格紋搭配白色蕾絲圍裙，滿滿愛麗絲童話氛圍的洋裝。","cn":"红色格纹搭配白色蕾丝围裙，满满爱丽丝童话氛围的连衣裙。"},"tags":{"kr":["가을·겨울","체크","드레스","★ 5.0 · 리뷰 1"],"en":["Autumn–Winter","Check","Dress","★ 5.0 · 1 reviews"],"ja":["秋冬","チェック","ドレス","★ 5.0・レビュー1"],"tw":["秋冬","格紋","洋裝","★ 5.0・1 則評價"],"cn":["秋冬","格纹","连衣裙","★ 5.0・1 条评价"]},"href":"https://smartstore.naver.com/pppunidorea/products/13731748029","sold":true},{"id":"antique-rose","cat":"dress","kr":"앤틱 로즈 드레스","en":"Antique Rose Dress","img":"assets/products/p-antique-rose-dress.jpg","desc":{"kr":"바랜 듯 은은한 로즈 프린트에 핑크 프릴을 두른 드레스. 오래된 그림책 속 한 장면 같은 색감입니다.","en":"A softly faded rose print trimmed with pink frills — colours like a page from an old storybook.","ja":"色あせたような淡いローズプリントに、ピンクのフリルを合わせたドレス。古い絵本の一ページのような色合いです。","tw":"淡雅復古的玫瑰印花，滾上粉色荷葉邊，色彩像舊繪本裡的一頁。","cn":"淡雅复古的玫瑰印花，滚上粉色荷叶边，色彩像旧绘本里的一页。"},"tags":{"kr":["로즈 프린트","핑크 프릴","★ 5.0 · 리뷰 4"],"en":["Rose print","Pink frill","★ 5.0 · 4 reviews"],"ja":["ローズプリント","ピンクフリル","★ 5.0・レビュー4"],"tw":["玫瑰印花","粉色荷葉邊","★ 5.0・4 則評價"],"cn":["玫瑰印花","粉色荷叶边","★ 5.0・4 条评价"]},"href":"https://smartstore.naver.com/pppunidorea/products/13729356176","sold":false},{"id":"vintage-blue-rose-pad","cat":"etc","kr":"빈티지블루로즈패드","en":"Vintage Blue Rose Pad","img":"assets/products/p-vintage-blue-rose-pad.jpg","desc":{"kr":"블루 로즈 프린트에 프릴을 두른 원형 패드. 유모차나 바구니에 깔아 주면 빈티지한 분위기가 살아납니다.","en":"A round cushion pad in a vintage blue-rose print, edged with a full ruffle — lay it in a stroller or basket for a soft vintage touch.","ja":"ブルーローズのプリントにフリルを添えたラウンドパッド。ベビーカーやバスケットに敷けば、ビンテージな雰囲気が広がります。","tw":"復古藍玫瑰印花搭配一圈荷葉邊的圓形墊，鋪在推車或籃子裡更添復古風情。","cn":"复古蓝玫瑰印花搭配一圈荷叶边的圆形垫，铺在推车或篮子里更添复古风情。"},"tags":{"kr":["빈티지","패드","프릴"],"en":["Vintage","Pad","Frill"],"ja":["ビンテージ","パッド","フリル"],"tw":["復古","墊子","荷葉邊"],"cn":["复古","垫子","荷叶边"]},"href":"https://smartstore.naver.com/pppunidorea/products/13667241784","sold":false},{"id":"tomato-frill-top","cat":"top","kr":"토마토 프릴 탑","en":"Tomato Frill Top","img":"assets/products/p-tomato-frill-top.jpg","desc":{"kr":"토마토와 레몬 프린트에 프릴을 겹쳐 올린 홀터 탑. 여름 햇살 아래 상큼한 한 벌입니다.","en":"A halter top in tomato and lemon prints, layered with airy frills — bright as summer sunshine.","ja":"トマトとレモンのプリントにフリルを重ねたホルタートップ。夏の日差しに似合う爽やかな一着です。","tw":"番茄與檸檬印花搭配層疊荷葉邊的繞頸上衣，夏日裡清爽又亮眼。","cn":"番茄与柠檬印花搭配层叠荷叶边的挂脖上衣，夏日里清爽又亮眼。"},"tags":{"kr":["봄·여름","프릴","탑","★ 5.0 · 리뷰 1"],"en":["Spring–Summer","Frill","Top","★ 5.0 · 1 reviews"],"ja":["春夏","フリル","トップス","★ 5.0・レビュー1"],"tw":["春夏","荷葉邊","上衣","★ 5.0・1 則評價"],"cn":["春夏","荷叶边","上衣","★ 5.0・1 条评价"]},"href":"https://smartstore.naver.com/pppunidorea/products/13665323411","sold":false},{"id":"ribbon-sorbet-top","cat":"top","kr":"리본 소르베 탑","en":"Ribbon Sorbet Top","img":"assets/products/p-ribbon-sorbet-top.jpg","desc":{"kr":"민트빛 소르베처럼 청량한 컬러의 탑. 리본과 프릴, 스트라이프 배색이 장난스럽고 사랑스럽습니다.","en":"A top cool as mint sorbet — ribbons, frills and striped trim in a sweet, playful mix.","ja":"ミントのソルベのように爽やかな色合いのトップス。リボンとフリル、ストライプの配色が愛らしく遊び心があります。","tw":"像薄荷雪酪般清爽的配色，緞帶、荷葉邊與條紋滾邊俏皮又甜美。","cn":"像薄荷雪酪般清爽的配色，缎带、荷叶边与条纹滚边俏皮又甜美。"},"tags":{"kr":["봄·여름","리본","탑","★ 4.0 · 리뷰 1"],"en":["Spring–Summer","Ribbon","Top","★ 4.0 · 1 reviews"],"ja":["春夏","リボン","トップス","★ 4.0・レビュー1"],"tw":["春夏","蝴蝶結","上衣","★ 4.0・1 則評價"],"cn":["春夏","蝴蝶结","上衣","★ 4.0・1 条评价"]},"href":"https://smartstore.naver.com/pppunidorea/products/13636433822","sold":false},{"id":"little-rose-dress","cat":"dress","kr":"리틀 로즈 드레스","en":"Little Rose Dress","img":"assets/products/p-little-rose-dress.jpg","desc":{"kr":"작은 장미 프린트 위에 레이스를 얹은 아이보리 드레스. 잔잔한 꽃무늬와 프릴이 소박하고 단아합니다.","en":"An ivory dress of tiny rose print under airy lace — quiet florals and frills with a gentle, old-fashioned charm.","ja":"小さなバラ柄の上にレースを重ねたアイボリードレス。さりげない小花とフリルが素朴で清楚です。","tw":"象牙白小玫瑰印花外覆蕾絲，細緻花紋與荷葉邊樸素又端莊。","cn":"象牙白小玫瑰印花外覆蕾丝，细致花纹与荷叶边朴素又端庄。"},"tags":{"kr":["봄·여름","레이스","드레스"],"en":["Spring–Summer","Lace","Dress"],"ja":["春夏","レース","ドレス"],"tw":["春夏","蕾絲","洋裝"],"cn":["春夏","蕾丝","连衣裙"]},"href":"https://smartstore.naver.com/pppunidorea/products/13635463458","sold":false},{"id":"summer-breeze-dress","cat":"dress","kr":"썸머 브리즈 드레스","en":"Summer Breeze Dress","img":"assets/products/p-summer-breeze-dress.jpg","desc":{"kr":"블루 플라워 프린트에 레이스를 더한 여름 드레스. 바람을 타고 가볍게 흔들리는 실루엣이 시원합니다.","en":"A summer dress in blue florals and lace — light, airy and cool as a breeze.","ja":"ブルーのフラワープリントにレースを合わせた夏のドレス。風に揺れる軽やかなシルエットが涼しげです。","tw":"藍色碎花搭配蕾絲的夏日洋裝，隨風擺動的輕盈線條格外清爽。","cn":"蓝色碎花搭配蕾丝的夏日连衣裙，随风摆动的轻盈线条格外清爽。"},"tags":{"kr":["봄·여름","플라워","드레스"],"en":["Spring–Summer","Floral print","Dress"],"ja":["春夏","花柄","ドレス"],"tw":["春夏","碎花","洋裝"],"cn":["春夏","碎花","连衣裙"]},"href":"https://smartstore.naver.com/pppunidorea/products/13633339633","sold":false},{"id":"flower-waltz-harness","cat":"etc","kr":"플라워 왈츠 하네스","en":"Flower Waltz Harness","img":"assets/products/p-flower-waltz-harness.jpg","desc":{"kr":"플라워 프린트에 큰 베이지 리본을 얹은 하네스. 왈츠를 추듯 가벼운 리본이 목 뒤로 살랑입니다.","en":"A floral harness topped with a generous beige bow — ribbon ends that sway like a waltz.","ja":"フラワープリントに大きなベージュのリボンを合わせたハーネス。ワルツのように軽やかなリボンが揺れます。","tw":"碎花印花搭配大型米色蝴蝶結的胸背帶，緞帶隨著步伐像華爾滋般輕揚。","cn":"碎花印花搭配大型米色蝴蝶结的胸背带，缎带随着步伐像华尔滋般轻扬。"},"tags":{"kr":["하네스","플라워","리본"],"en":["Harness","Floral print","Ribbon"],"ja":["ハーネス","花柄","リボン"],"tw":["胸背帶","碎花","蝴蝶結"],"cn":["胸背带","碎花","蝴蝶结"]},"href":"https://smartstore.naver.com/pppunidorea/products/13633015551","sold":false},{"id":"vivid-mixberry-camisole","cat":"top","kr":"비비드 믹스베리 나시탑","en":"Vivid Mixberry Camisole","img":"assets/products/p-vivid-mixberry-camisole.jpg","desc":{"kr":"레몬과 베리 프린트가 비비드한 나시탑. 옆선 프릴이 여름 산책을 더 가볍게 해 줍니다.","en":"A vivid lemon-and-berry print camisole with a side frill — a light, cheerful piece for summer walks.","ja":"レモンとベリーのプリントが鮮やかなキャミソール。サイドのフリルが夏の散歩を軽やかにしてくれます。","tw":"檸檬與莓果印花鮮豔活潑的細肩帶上衣，側邊荷葉邊讓夏日散步更輕盈。","cn":"柠檬与莓果印花鲜艳活泼的细肩带上衣，侧边荷叶边让夏日散步更轻盈。"},"tags":{"kr":["봄·여름","나시","플라워"],"en":["Spring–Summer","Camisole","Floral print"],"ja":["春夏","キャミソール","花柄"],"tw":["春夏","細肩帶","碎花"],"cn":["春夏","细肩带","碎花"]},"href":"https://smartstore.naver.com/pppunidorea/products/13581813090","sold":false},{"id":"snow-flower-harness","cat":"etc","kr":"스노우 플라워 하네스","en":"Snow Flower Harness","img":"assets/products/p-snow-flower-harness.jpg","desc":{"kr":"스노우 플라워 컬러의 프릴 하네스. 겹겹의 오간자 프릴이 눈꽃처럼 포근하게 감싸 줍니다.","en":"A snow-flower harness wrapped in layers of organza frills — soft and light like falling snow.","ja":"スノーフラワーカラーのフリルハーネス。幾重ものオーガンジーフリルが雪の花のように柔らかく包みます。","tw":"雪花色調的荷葉邊胸背帶，層層歐根紗像雪花般輕輕包覆。","cn":"雪花色调的荷叶边胸背带，层层欧根纱像雪花般轻轻包覆。"},"tags":{"kr":["하네스","프릴","오간자","★ 5.0 · 리뷰 4"],"en":["Harness","Frill","Organza","★ 5.0 · 4 reviews"],"ja":["ハーネス","フリル","オーガンジー","★ 5.0・レビュー4"],"tw":["胸背帶","荷葉邊","歐根紗","★ 5.0・4 則評價"],"cn":["胸背带","荷叶边","欧根纱","★ 5.0・4 条评价"]},"href":"https://smartstore.naver.com/pppunidorea/products/13567019376","sold":false},{"id":"summer-creamy-onepiece","cat":"dress","kr":"썸머 크리미 원피스","en":"Summer Creamy One-Piece","img":"assets/products/p-summer-creamy-onepiece.jpg","desc":{"kr":"크리미한 화이트 컬러의 여름 원피스. 넓은 프릴 칼라와 소매, 스트라이프 블루머가 함께 어울립니다.","en":"A creamy white summer one-piece with a wide frill collar, soft sleeves and striped bloomers to match.","ja":"クリーミーなホワイトのサマーワンピース。広めのフリルカラーと袖、ストライプのブルマーがよく似合います。","tw":"奶油白夏日連身裙，寬版荷葉領與袖子，搭配條紋燈籠褲剛剛好。","cn":"奶油白夏日连身裙，宽版荷叶领与袖子，搭配条纹灯笼裤刚刚好。"},"tags":{"kr":["봄·여름","프릴","원피스"],"en":["Spring–Summer","Frill","One-piece"],"ja":["春夏","フリル","ワンピース"],"tw":["春夏","荷葉邊","連身裙"],"cn":["春夏","荷叶边","连身裙"]},"href":"https://smartstore.naver.com/pppunidorea/products/13559649829","sold":false},{"id":"my-heart-lace-dress","cat":"dress","kr":"마이하트 레이스 드레스","en":"My Heart Lace Dress","img":"assets/products/p-my-heart-lace-dress.jpg","desc":{"kr":"블랙과 화이트, 두 가지 컬러의 레이스 드레스. 가슴의 작은 리본과 잔잔한 레이스 프릴이 사랑스럽습니다.","en":"A lace dress in black and white — a tiny chest ribbon and delicate lace frills with a sweet, classic feel.","ja":"ブラックとホワイトの2色のレースドレス。胸元の小さなリボンと繊細なレースのフリルが愛らしい一着です。","tw":"黑與白兩色的蕾絲洋裝，胸前小蝴蝶結與細緻蕾絲荷葉邊甜美又經典。","cn":"黑与白两色的蕾丝连衣裙，胸前小蝴蝶结与细致蕾丝荷叶边甜美又经典。"},"tags":{"kr":["봄·여름","레이스","드레스","★ 5.0 · 리뷰 1"],"en":["Spring–Summer","Lace","Dress","★ 5.0 · 1 reviews"],"ja":["春夏","レース","ドレス","★ 5.0・レビュー1"],"tw":["春夏","蕾絲","洋裝","★ 5.0・1 則評價"],"cn":["春夏","蕾丝","连衣裙","★ 5.0・1 条评价"]},"href":"https://smartstore.naver.com/pppunidorea/products/13554634466","sold":false},{"id":"lovely-bear-tee","cat":"top","kr":"러블리 베어 티셔츠","en":"Lovely Bear Tee","img":"assets/products/p-lovely-bear-tee.jpg","desc":{"kr":"곰돌이 프린트가 귀여운 블루 티셔츠. 화이트 프릴 소매와 레이스 밑단으로 러블리함을 더했습니다.","en":"A blue tee with a lovely bear print, finished with white frill sleeves and a lace hem.","ja":"くまのプリントが可愛いブルーのTシャツ。白いフリル袖とレースの裾でラブリーに仕上げました。","tw":"印上可愛小熊的藍色T恤，白色荷葉袖與蕾絲下襬更添甜美。","cn":"印上可爱小熊的蓝色T恤，白色荷叶袖与蕾丝下摆更添甜美。"},"tags":{"kr":["봄·여름","티셔츠","베어"],"en":["Spring–Summer","Tee","Bear"],"ja":["春夏","Tシャツ","くま"],"tw":["春夏","T恤","小熊"],"cn":["春夏","T恤","小熊"]},"href":"https://smartstore.naver.com/pppunidorea/products/13550084124","sold":false},{"id":"my-heart-bustier-onepiece","cat":"dress","kr":"마이하트 뷔스티에 원피스","en":"My Heart Bustier One-Piece","img":"assets/products/p-my-heart-bustier-onepiece.jpg","desc":{"kr":"데님 감성의 뷔스티에 원피스. 앞면의 리본들과 셔링 스커트가 발랄하고 사랑스럽습니다.","en":"A denim-look bustier one-piece with front ribbons and a gathered skirt — bright and sweet.","ja":"デニム風のビスチェワンピース。フロントのリボンとギャザースカートが明るく愛らしい一着です。","tw":"丹寧風馬甲式連身裙，前襟蝴蝶結與抓皺裙襬活潑又可愛。","cn":"牛仔风抹胸式连身裙，前襟蝴蝶结与抽褶裙摆活泼又可爱。"},"tags":{"kr":["봄·여름","데님","원피스","★ 5.0 · 리뷰 1"],"en":["Spring–Summer","Denim","One-piece","★ 5.0 · 1 reviews"],"ja":["春夏","デニム","ワンピース","★ 5.0・レビュー1"],"tw":["春夏","丹寧","連身裙","★ 5.0・1 則評價"],"cn":["春夏","牛仔","连身裙","★ 5.0・1 条评价"]},"href":"https://smartstore.naver.com/pppunidorea/products/13549244570","sold":false},{"id":"tinkerbell-dress","cat":"dress","kr":"팅커벨 드레스","en":"Tinkerbell Dress","img":"assets/products/p-tinkerbell-dress.jpg","desc":{"kr":"푸른빛이 도는 티르르한 레이어드 드레스. 요정 날개처럼 가벼운 오간자와 레이스 겹침이 팅커벨을 떠올리게 합니다.","en":"A tulle-layered dress in shades of blue and green — airy organza and lace like fairy wings.","ja":"青みがかったチュールのレイヤードドレス。妖精の羽のように軽いオーガンジーとレースの重なりが、ティンカーベルを思わせます。","tw":"藍綠色的層次紗裙洋裝，像精靈翅膀般輕盈的歐根紗與蕾絲疊層。","cn":"蓝绿色的层叠纱裙连衣裙，像精灵翅膀般轻盈的欧根纱与蕾丝叠层。"},"tags":{"kr":["봄·여름","드레스","오간자","★ 5.0 · 리뷰 1"],"en":["Spring–Summer","Dress","Organza","★ 5.0 · 1 reviews"],"ja":["春夏","ドレス","オーガンジー","★ 5.0・レビュー1"],"tw":["春夏","洋裝","歐根紗","★ 5.0・1 則評價"],"cn":["春夏","连衣裙","欧根纱","★ 5.0・1 条评价"]},"href":"https://smartstore.naver.com/pppunidorea/products/13419106054","sold":false},{"id":"sunshine-dress","cat":"dress","kr":"선샤인 드레스","en":"Sunshine Dress","img":"assets/products/p-sunshine-dress.jpg","desc":{"kr":"화이트 플라워 프린트에 옐로 프릴을 두른 드레스. 햇살처럼 환한 컬러가 화사한 한 벌입니다.","en":"A white floral dress edged with yellow frills — bright and sunny as warm daylight.","ja":"白いフラワープリントにイエローのフリルを添えたドレス。日差しのように明るい色合いが華やかです。","tw":"白色碎花洋裝滾上黃色荷葉邊，像陽光般明亮燦爛。","cn":"白色碎花连衣裙滚上黄色荷叶边，像阳光般明亮灿烂。"},"tags":{"kr":["봄·여름","플라워","드레스","★ 5.0 · 리뷰 3"],"en":["Spring–Summer","Floral print","Dress","★ 5.0 · 3 reviews"],"ja":["春夏","花柄","ドレス","★ 5.0・レビュー3"],"tw":["春夏","碎花","洋裝","★ 5.0・3 則評價"],"cn":["春夏","碎花","连衣裙","★ 5.0・3 条评价"]},"href":"https://smartstore.naver.com/pppunidorea/products/13418675378","sold":false},{"id":"baby-breath-top","cat":"top","kr":"베이비 브레스 탑","en":"Baby's Breath Top","img":"assets/products/p-baby-breath-top.jpg","desc":{"kr":"베이비 브레스처럼 잔잔한 레이스 탑. 섬세한 레이스 결 위로 가는 블랙 리본이 포인트입니다.","en":"A delicate lace top with a fine black ribbon — airy like baby’s breath.","ja":"赤ちゃんの吐息のように繊細なレースのトップス。細いブラックリボンがアクセントです。","tw":"像滿天星般細緻的蕾絲上衣，細黑緞帶是點睛之筆。","cn":"像满天星般细致的蕾丝上衣，细黑缎带是点睛之笔。"},"tags":{"kr":["봄·여름","레이스","탑","★ 5.0 · 리뷰 3"],"en":["Spring–Summer","Lace","Top","★ 5.0 · 3 reviews"],"ja":["春夏","レース","トップス","★ 5.0・レビュー3"],"tw":["春夏","蕾絲","上衣","★ 5.0・3 則評價"],"cn":["春夏","蕾丝","上衣","★ 5.0・3 条评价"]},"href":"https://smartstore.naver.com/pppunidorea/products/13415813509","sold":false},{"id":"peach-onepiece","cat":"dress","kr":"피치 원피스","en":"Peach One-Piece","img":"assets/products/p-peach-onepiece.jpg","desc":{"kr":"복숭아빛 프린트에 프릴을 더한 원피스. 부드러운 파스텔 톤이 사랑스런 여름 날을 완성합니다.","en":"A peach-toned floral one-piece with soft frills — sweet pastel shades for a summer day.","ja":"ピーチ色のプリントにフリルを添えたワンピース。柔らかなパステルカラーが可愛らしい夏の一着です。","tw":"蜜桃色印花搭配荷葉邊的連身裙，柔和粉彩讓夏日更甜美。","cn":"蜜桃色印花搭配荷叶边的连身裙，柔和粉彩让夏日更甜美。"},"tags":{"kr":["봄·여름","플라워","원피스","★ 5.0 · 리뷰 1"],"en":["Spring–Summer","Floral print","One-piece","★ 5.0 · 1 reviews"],"ja":["春夏","花柄","ワンピース","★ 5.0・レビュー1"],"tw":["春夏","碎花","連身裙","★ 5.0・1 則評價"],"cn":["春夏","碎花","连身裙","★ 5.0・1 条评价"]},"href":"https://smartstore.naver.com/pppunidorea/products/13415577641","sold":false},{"id":"rose-lace-top","cat":"top","kr":"로즈 레이스 탑","en":"Rose Lace Top","img":"assets/products/p-rose-lace-top.jpg","desc":{"kr":"장미 레이스를 겹겹이 쌓은 탑. 흰색 레이스가 깊고 우아한 입체감을 줍니다.","en":"A top built from layers of rose lace — white lace with a deep, graceful texture.","ja":"バラのレースを幾重にも重ねたトップス。白いレースが奥行きのある優雅な表情を見せます。","tw":"層層堆疊玫瑰蕾絲的上衣，白色蕾絲展現深邃優雅的立體感。","cn":"层层堆叠玫瑰蕾丝的上衣，白色蕾丝展现深邃优雅的立体感。"},"tags":{"kr":["봄·여름","레이스","탑","★ 5.0 · 리뷰 3"],"en":["Spring–Summer","Lace","Top","★ 5.0 · 3 reviews"],"ja":["春夏","レース","トップス","★ 5.0・レビュー3"],"tw":["春夏","蕾絲","上衣","★ 5.0・3 則評價"],"cn":["春夏","蕾丝","上衣","★ 5.0・3 条评价"]},"href":"https://smartstore.naver.com/pppunidorea/products/13413951450","sold":false},{"id":"angel-bloom-lace-onepiece","cat":"dress","kr":"앤젤 블룸 레이스 원피스","en":"Angel Bloom Lace One-Piece","img":"assets/products/p-angel-bloom-lace-onepiece.jpg","desc":{"kr":"천사의 꽃처럼 순수한 화이트 레이스 원피스. 겹겹의 프릴이 신비로운 페어리 무드를 냅니다.","en":"A pure white lace one-piece with layered frills — an ethereal, fairy-tale mood.","ja":"天使の花のように純白なレースのワンピース。重なるフリルが神秘的なフェアリームードを醸します。","tw":"如天使之花般純白的蕾絲連身裙，層層荷葉邊散發夢幻仙子氛圍。","cn":"如天使之花般纯白的蕾丝连身裙，层层荷叶边散发梦幻仙子氛围。"},"tags":{"kr":["봄·여름","레이스","원피스"],"en":["Spring–Summer","Lace","One-piece"],"ja":["春夏","レース","ワンピース"],"tw":["春夏","蕾絲","連身裙"],"cn":["春夏","蕾丝","连身裙"]},"href":"https://smartstore.naver.com/pppunidorea/products/13413490448","sold":false},{"id":"roseline-harness","cat":"etc","kr":"로젤린 하네스","en":"Roseline Harness","img":"assets/products/p-roseline-harness.jpg","desc":{"kr":"흰 프릴에 큼직한 리본, 진주 장식을 더한 하네스. 드레스처럼 화려한 로젤린 무드의 하네스입니다.","en":"A white frill harness with a big bow and pearl detail — as ornate as a dress.","ja":"白いフリルに大きなリボンとパールを添えたハーネス。ドレスのように華やかなロゼリンムードです。","tw":"白色荷葉邊加上大蝴蝶結與珍珠裝飾的胸背帶，如禮服般華麗。","cn":"白色荷叶边加上大蝴蝶结与珍珠装饰的胸背带，如礼服般华丽。"},"tags":{"kr":["하네스","리본","프릴","★ 5.0 · 리뷰 5"],"en":["Harness","Ribbon","Frill","★ 5.0 · 5 reviews"],"ja":["ハーネス","リボン","フリル","★ 5.0・レビュー5"],"tw":["胸背帶","蝴蝶結","荷葉邊","★ 5.0・5 則評價"],"cn":["胸背带","蝴蝶结","荷叶边","★ 5.0・5 条评价"]},"href":"https://smartstore.naver.com/pppunidorea/products/13177308550","sold":false},{"id":"milk-tea-frill-tee","cat":"top","kr":"밀크티 프릴 티셔츠","en":"Milk Tea Frill Tee","img":"assets/products/p-milk-tea-frill-tee.jpg","desc":{"kr":"밀크티처럼 부드러운 블루 컬러의 프릴 티셔츠. 넓은 프릴 칼라와 소매, 체크 패턴이 사랑스럽습니다.","en":"A soft blue frill tee, gentle as milk tea — a wide frill collar and sleeves in a sweet gingham check.","ja":"ミルクティーのように柔らかなブルーのフリルTシャツ。広めのフリルカラーと袖、チェック柄が愛らしいです。","tw":"如奶茶般柔和的藍色荷葉邊T恤，寬版荷葉領與袖子搭配格紋，甜美可人。","cn":"如奶茶般柔和的蓝色荷叶边T恤，宽版荷叶领与袖子搭配格纹，甜美可人。"},"tags":{"kr":["봄·여름","프릴","티셔츠","★ 5.0 · 리뷰 2"],"en":["Spring–Summer","Frill","Tee","★ 5.0 · 2 reviews"],"ja":["春夏","フリル","Tシャツ","★ 5.0・レビュー2"],"tw":["春夏","荷葉邊","T恤","★ 5.0・2 則評價"],"cn":["春夏","荷叶边","T恤","★ 5.0・2 条评价"]},"href":"https://smartstore.naver.com/pppunidorea/products/13172458136","sold":false},{"id":"blue-picnic-tee","cat":"top","kr":"블루 피크닉 티셔츠","en":"Blue Picnic Tee","img":"assets/products/p-blue-picnic-tee.jpg","desc":{"kr":"소풍 가기 좋은 날의 블루 체크 민소매 티셔츠. 가슴의 데이지 자수와 프릴 밑단이 사랑스럽습니다.","en":"A blue-check sleeveless tee for picnic days — a daisy on the chest and a frilled hem.","ja":"ピクニック日和にぴったりのブルーチェックの袖なしTシャツ。胸元のデイジー刺繍とフリル裾が可愛いです。","tw":"適合野餐日的藍格紋無袖上衣，胸口雛菊刺繡與荷葉下襬超可愛。","cn":"适合野餐日的蓝格纹无袖上衣，胸口雏菊刺绣与荷叶下摆超可爱。"},"tags":{"kr":["봄·여름","체크","티셔츠","★ 5.0 · 리뷰 5"],"en":["Spring–Summer","Check","Tee","★ 5.0 · 5 reviews"],"ja":["春夏","チェック","Tシャツ","★ 5.0・レビュー5"],"tw":["春夏","格紋","T恤","★ 5.0・5 則評價"],"cn":["春夏","格纹","T恤","★ 5.0・5 条评价"]},"href":"https://smartstore.naver.com/pppunidorea/products/13172431133","sold":false},{"id":"romantic-garden","cat":"bodysuit","kr":"로맨틱 가든 바디수트","en":"Romantic Garden Bodysuit","img":"assets/products/p-romantic-garden-bodysuit.jpg","desc":{"kr":"버터 옐로와 민트, 두 가지 컬러의 바디수트. 등에 묶어 주는 깅엄 리본이 소풍 나온 듯한 산뜻함을 줍니다.","en":"A pastel bodysuit in butter yellow and soft mint, tied with gingham bows at the back — as fresh as a picnic afternoon.","ja":"バターミルクイエローとミントのパステルなボディスーツ。背中に結ぶギンガムリボンが、ピクニックのような爽やかさを添えます。","tw":"奶油黃與薄荷兩色的粉彩連身衣，背後繫著格紋蝴蝶結，像去野餐一樣清爽。","cn":"奶油黄与薄荷两色的粉彩连体衣，背后系着格纹蝴蝶结，像去野餐一样清爽。"},"tags":{"kr":["버터 옐로 · 민트","깅엄 리본","★ 4.9 · 리뷰 10"],"en":["Butter yellow · Mint","Gingham bow","★ 4.9 · 10 reviews"],"ja":["イエロー・ミント","ギンガムリボン","★ 4.9・レビュー10"],"tw":["奶油黃・薄荷","格紋蝴蝶結","★ 4.9・10 則評價"],"cn":["奶油黄・薄荷","格纹蝴蝶结","★ 4.9・10 条评价"]},"href":"https://smartstore.naver.com/pppunidorea/products/13167778283","sold":false},{"id":"milkberry-bear-tee","cat":"top","kr":"밀크베리 베어 티셔츠","en":"Milkberry Bear Tee","img":"assets/products/p-milkberry-bear-tee.jpg","desc":{"kr":"밀크베리 컬러의 플라워 프린트 티셔츠. 진주 체인 장식과 프릴이 사랑스러운 핑크빛 한 벌입니다.","en":"A milkberry-pink floral tee trimmed with pearl chains and frills — soft and sweet.","ja":"ミルクベリーカラーのフラワープリントTシャツ。パールチェーンとフリルが愛らしいピンクの一着です。","tw":"牛奶莓果色碎花T恤，珍珠鍊與荷葉邊裝飾甜美動人。","cn":"牛奶莓果色碎花T恤，珍珠链与荷叶边装饰甜美动人。"},"tags":{"kr":["봄·여름","플라워","티셔츠"],"en":["Spring–Summer","Floral print","Tee"],"ja":["春夏","花柄","Tシャツ"],"tw":["春夏","碎花","T恤"],"cn":["春夏","碎花","T恤"]},"href":"https://smartstore.naver.com/pppunidorea/products/13166439786","sold":false},{"id":"antique-bodysuit","cat":"bodysuit","kr":"앤틱 바디수트","en":"Antique Bodysuit","img":"assets/products/p-antique-bodysuit.jpg","desc":{"kr":"화이트와 블랙, 두 가지 컬러의 앤틱 바디수트. 빈티지한 자수와 레이스 칼라가 우아한 분위기를 냅니다.","en":"A vintage-inspired bodysuit in white and black — antique embroidery and a lace collar for a quiet elegance.","ja":"ホワイトとブラックの2色のアンティークボディスーツ。ビンテージ風の刺しゅうとレースカラーが上品な雰囲気です。","tw":"白與黑兩色的復古連身衣，復古刺繡與蕾絲領散發優雅氣息。","cn":"白与黑两色的复古连体衣，复古刺绣与蕾丝领散发优雅气息。"},"tags":{"kr":["가을·겨울","바디수트","레이스","★ 4.8 · 리뷰 5"],"en":["Autumn–Winter","Bodysuit","Lace","★ 4.8 · 5 reviews"],"ja":["秋冬","ボディスーツ","レース","★ 4.8・レビュー5"],"tw":["秋冬","連身衣","蕾絲","★ 4.8・5 則評價"],"cn":["秋冬","连体衣","蕾丝","★ 4.8・5 条评价"]},"href":"https://smartstore.naver.com/pppunidorea/products/13122751903","sold":false},{"id":"glossy-black-padding","cat":"outer","kr":"글로시 블랙 패딩","en":"Glossy Black Padded Vest","img":"assets/products/p-glossy-black-padding.jpg","desc":{"kr":"윤기 나는 블랙 패딩 베스트. 도톰한 충전재에 진주 장식이 달려 있어 포근하면서도 고급스러운 겨울 아우터입니다.","en":"A glossy black padded vest with plump fill and a pearl detail — warm yet refined winter outerwear.","ja":"光沢のあるブラックのパディングベスト。ふっくらした中綿にパールの飾りが付き、温かくて上品な冬のアウターです。","tw":"亮面黑色鋪棉背心，飽滿填充加上珍珠裝飾，保暖又有質感。","cn":"亮面黑色绗缝背心，饱满填充加上珍珠装饰，保暖又有质感。"},"tags":{"kr":["겨울","패딩","베스트","★ 5.0 · 리뷰 2"],"en":["Winter","Padding","Vest","★ 5.0 · 2 reviews"],"ja":["ウィンター","パディング","ベスト","★ 5.0・レビュー2"],"tw":["冬季","鋪棉","背心","★ 5.0・2 則評價"],"cn":["冬季","绗缝","背心","★ 5.0・2 条评价"]},"href":"https://smartstore.naver.com/pppunidorea/products/12914376618","sold":false},{"id":"butter-corduroy-bodysuit","cat":"bodysuit","kr":"버터 코듀로이 바디수트","en":"Butter Corduroy Bodysuit","img":"assets/products/p-butter-corduroy-bodysuit.jpg","desc":{"kr":"버터빛 크림 컬러의 코듀로이 바디수트. 골이 살아 있는 코듀로이와 퍼 칼라가 겨울 산책을 따뜻하게 감싸 줍니다.","en":"A butter-cream corduroy bodysuit with a plush collar — ribbed corduroy to warm winter walks.","ja":"バタークリーム色のコーデュロイボディスーツ。畝のあるコーデュロイとファー襟が冬の散歩を温かく包みます。","tw":"奶油黃色燈芯絨連身衣，立體絨紋搭配毛絨領，陪毛孩暖暖過冬。","cn":"奶油黄色灯芯绒连体衣，立体绒纹搭配毛绒领，陪毛孩暖暖过冬。"},"tags":{"kr":["겨울","코듀로이","바디수트","★ 5.0 · 리뷰 2"],"en":["Winter","Corduroy","Bodysuit","★ 5.0 · 2 reviews"],"ja":["ウィンター","コーデュロイ","ボディスーツ","★ 5.0・レビュー2"],"tw":["冬季","燈芯絨","連身衣","★ 5.0・2 則評價"],"cn":["冬季","灯芯绒","连体衣","★ 5.0・2 条评价"]},"href":"https://smartstore.naver.com/pppunidorea/products/12841630131","sold":false},{"id":"glossy-silver-padding","cat":"outer","kr":"글로시 실버 패딩","en":"Glossy Silver Padded Vest","img":"assets/products/p-glossy-silver-padding.jpg","desc":{"kr":"메탈릭한 글로시 실버 패딩. 가볍게 걸쳐 주기 좋은 실루엣에 시크한 겨울 무드를 더합니다.","en":"A metallic glossy silver padded vest — easy to layer, with a cool winter mood.","ja":"メタリックなグロッシーシルバーのパディング。軽く羽織れて、クールな冬のムードを添えます。","tw":"金屬光澤的銀色鋪棉背心，輕巧好搭，為冬日增添率性氛圍。","cn":"金属光泽的银色绗缝背心，轻巧好搭，为冬日增添率性氛围。"},"tags":{"kr":["겨울","패딩","베스트","★ 5.0 · 리뷰 4"],"en":["Winter","Padding","Vest","★ 5.0 · 4 reviews"],"ja":["ウィンター","パディング","ベスト","★ 5.0・レビュー4"],"tw":["冬季","鋪棉","背心","★ 5.0・4 則評價"],"cn":["冬季","绗缝","背心","★ 5.0・4 条评价"]},"href":"https://smartstore.naver.com/pppunidorea/products/12836135404","sold":false},{"id":"cookie-friends-vest","cat":"outer","kr":"쿠키 프렌즈 조끼","en":"Cookie Friends Vest","img":"assets/products/p-cookie-friends-vest.jpg","desc":{"kr":"쿠키 같은 프렌즈 패치가 달린 퀼팅 조끼. 그린과 핑크 두 가지 컬러로 겨울 산책이 더 즐거워집니다.","en":"A quilted vest with cookie-friend patches in green and pink — making winter walks sweeter.","ja":"クッキーのようなフレンズのワッペンが付いたキルティングベスト。グリーンとピンクの2色で冬の散歩が楽しくなります。","tw":"縫上餅乾好朋友布章的菱格背心，綠色與粉色兩色，讓冬日散步更有趣。","cn":"缝上饼干好朋友布章的菱格背心，绿色与粉色两色，让冬日散步更有趣。"},"tags":{"kr":["겨울","퀼팅","베스트"],"en":["Winter","Quilted","Vest"],"ja":["ウィンター","キルティング","ベスト"],"tw":["冬季","菱格壓紋","背心"],"cn":["冬季","菱格压纹","背心"]},"href":"https://smartstore.naver.com/pppunidorea/products/12760669415","sold":false},{"id":"sweet-bunny-tee","cat":"top","kr":"스윗버니 티셔츠","en":"Sweet Bunny Tee","img":"assets/products/p-sweet-bunny-tee.jpg","desc":{"kr":"하얀 바탕에 스위트한 토끼 프린트를 얹은 티셔츠. 보들보들한 원단으로 여름날 산책에 부담 없이 입을 수 있습니다.","en":"A white tee scattered with sweet bunny prints — soft and easy for everyday walks.","ja":"白地にスイートなうさぎのプリントを散らしたTシャツ。やわらかい生地で毎日の散歩に気軽に着られます。","tw":"白底印上甜美兔子圖案的T恤，柔軟布料日常散步輕鬆穿。","cn":"白底印上甜美兔子图案的T恤，柔软布料日常散步轻松穿。"},"tags":{"kr":["봄·여름","티셔츠","프린트"],"en":["Spring–Summer","Tee","Print"],"ja":["春夏","Tシャツ","プリント"],"tw":["春夏","T恤","印花"],"cn":["春夏","T恤","印花"]},"href":"https://smartstore.naver.com/pppunidorea/products/12759821697","sold":false},{"id":"teddy-tee","cat":"top","kr":"테디 티셔츠","en":"Teddy Tee","img":"assets/products/p-teddy-tee.jpg","desc":{"kr":"테디 프린트가 아기자기한 민소매 티셔츠. 베이지 컬러에 작은 리본 포인트가 사랑스럽습니다.","en":"A sleeveless teddy-print tee — an easy beige with a little ribbon accent.","ja":"テディのプリントが可愛らしい袖なしTシャツ。ベージュに小さなリボンのアクセントが愛らしいです。","tw":"小熊印花可愛滿分的無袖上衣，米色調綴上小蝴蝶結。","cn":"小熊印花可爱满分的无袖上衣，米色调缀上小蝴蝶结。"},"tags":{"kr":["봄·여름","티셔츠","베어"],"en":["Spring–Summer","Tee","Bear"],"ja":["春夏","Tシャツ","くま"],"tw":["春夏","T恤","小熊"],"cn":["春夏","T恤","小熊"]},"href":"https://smartstore.naver.com/pppunidorea/products/12759609651","sold":false},{"id":"teddy-suspender-pants","cat":"etc","kr":"테디 멜빵바지","en":"Teddy Suspender Pants","img":"assets/products/p-teddy-suspender-pants.jpg","desc":{"kr":"가슴의 테디가 귀여운 멜빵바지. 편한 핏의 베이지 컬러로 상의와 자유롭게 매치할 수 있습니다.","en":"Suspender pants with a teddy on the chest — a comfy beige that pairs with any top.","ja":"胸元のテディが可愛いサスペンダーパンツ。楽なシルエットのベージュで、トップスと自由に合わせられます。","tw":"胸口小熊超可愛的吊帶褲，舒適版型的米色可隨意搭配上衣。","cn":"胸口小熊超可爱的吊带裤，舒适版型的米色可随意搭配上衣。"},"tags":{"kr":["가을·겨울","멜빵","베어"],"en":["Autumn–Winter","Suspender","Bear"],"ja":["秋冬","サスペンダー","くま"],"tw":["秋冬","吊帶","小熊"],"cn":["秋冬","吊带","小熊"]},"href":"https://smartstore.naver.com/pppunidorea/products/12747784512","sold":false},{"id":"cookies-cream-fairy-hat","cat":"etc","kr":"쿠앤크 페어리 요정모자","en":"Cookies & Cream Fairy Hat","img":"assets/products/p-cookies-cream-fairy-hat.jpg","desc":{"kr":"요정의 모자처럼 뾰족한 쿠앤크 페어리 모자. 점무늬와 리본이 사랑스러운 포인트입니다.","en":"A pointed fairy hat in cookies-and-cream tones — polka dots and a ribbon tie for a sweet finishing touch.","ja":"妖精の帽子のようなとんがりクッキーズ＆クリームのフェアリーハット。ドット柄とリボンが愛らしいポイントです。","tw":"像精靈帽一樣尖尖的餅乾奶油妖精帽，圓點與蝴蝶結超可愛。","cn":"像精灵帽一样尖尖的饼干奶油妖精帽，圆点与蝴蝶结超可爱。"},"tags":{"kr":["가을·겨울","모자","리본"],"en":["Autumn–Winter","Hat","Ribbon"],"ja":["秋冬","帽子","リボン"],"tw":["秋冬","帽子","蝴蝶結"],"cn":["秋冬","帽子","蝴蝶结"]},"href":"https://smartstore.naver.com/pppunidorea/products/12747172531","sold":false},{"id":"cookies-cream-fairy-fleece-tee","cat":"top","kr":"쿠앤크 페어리 플리스 티셔츠","en":"Cookies & Cream Fairy Fleece Tee","img":"assets/products/p-cookies-cream-fairy-fleece-tee.jpg","desc":{"kr":"쿠앤크 컬러의 플리스 티셔츠. 폭신한 기모 안감에 잔잔한 프린트가 사랑스럽고, 보닛과 함께 매치하면 더욱 귀엽습니다.","en":"A cookies-and-cream fleece tee with a soft brushed lining and delicate print — even sweeter with the matching bonnet.","ja":"クッキーズ＆クリームカラーのフリースTシャツ。ふわふわの起毛素材にさりげないプリントが愛らしく、ボンネットと合わせるとさらに可愛いです。","tw":"餅乾奶油色刷毛衣，柔軟起毛布料配上細緻印花，搭配同款帽兜更可愛。","cn":"饼干奶油色刷毛衣，柔软起毛布料配上细致印花，搭配同款帽兜更可爱。"},"tags":{"kr":["겨울","기모","티셔츠","★ 5.0 · 리뷰 2"],"en":["Winter","Brushed fleece","Tee","★ 5.0 · 2 reviews"],"ja":["ウィンター","起毛","Tシャツ","★ 5.0・レビュー2"],"tw":["冬季","刷毛","T恤","★ 5.0・2 則評價"],"cn":["冬季","刷毛","T恤","★ 5.0・2 条评价"]},"href":"https://smartstore.naver.com/pppunidorea/products/12747086157","sold":false},{"id":"daisy-lace-fur-vest","cat":"outer","kr":"데이지 레이스 퍼 베스트","en":"Daisy Lace Fur Vest","img":"assets/products/p-daisy-lace-fur-vest.jpg","desc":{"kr":"데이지 프린트에 퍼를 더한 베스트. 포근한 보아 퍼 안감과 꽃 프린트가 사랑스러운 겨울 베스트입니다.","en":"A daisy-print fur vest with a cosy boa lining — a sweet, warm winter layer.","ja":"デイジープリントにファーを添えたベスト。温かなボアファー裏地と花柄が愛らしい冬のベストです。","tw":"雛菊印花搭配毛絨的背心，暖呼呼的毛絨內裡與花紋甜美過冬。","cn":"雏菊印花搭配毛绒的背心，暖呼呼的毛绒内里与花纹甜美过冬。"},"tags":{"kr":["겨울","퍼","베스트"],"en":["Winter","Fur","Vest"],"ja":["ウィンター","ファー","ベスト"],"tw":["冬季","毛絨","背心"],"cn":["冬季","毛绒","背心"]},"href":"https://smartstore.naver.com/pppunidorea/products/12705749735","sold":false},{"id":"daisy-lace-fluffy-cape","cat":"outer","kr":"데이지 레이스 뽀글이 망토","en":"Daisy Lace Fluffy Cape","img":"assets/products/p-daisy-lace-fluffy-cape.jpg","desc":{"kr":"데이지 레이스가 달린 뽀글뽀글 망토. 옐로 컬러에 체크 리본이 포인트인 포근한 겨울 망토입니다.","en":"A fluffy cape with daisy lace — butter yellow, finished with a checked ribbon bow.","ja":"デイジーレースの付いたもこもこケープ。イエローにチェックのリボンがポイントの温かな冬のケープです。","tw":"飾有雛菊蕾絲的蓬鬆披風，鵝黃色加上格紋蝴蝶結，溫暖又可愛。","cn":"饰有雏菊蕾丝的蓬松披风，鹅黄色加上格纹蝴蝶结，温暖又可爱。"},"tags":{"kr":["겨울","퍼","망토","★ 5.0 · 리뷰 1"],"en":["Winter","Fur","Cape","★ 5.0 · 1 reviews"],"ja":["ウィンター","ファー","ケープ","★ 5.0・レビュー1"],"tw":["冬季","毛絨","披風","★ 5.0・1 則評價"],"cn":["冬季","毛绒","披风","★ 5.0・1 条评价"]},"href":"https://smartstore.naver.com/pppunidorea/products/12679117499","sold":false},{"id":"casual-smile-brushed-tee","cat":"top","kr":"캐쥬얼 스마일 기모 티셔츠","en":"Casual Smile Brushed Tee","img":"assets/products/p-casual-smile-brushed-tee.jpg","desc":{"kr":"스마일 프린트가 귀여운 기모 티셔츠. 부드러운 기모 안감에 핑크와 블랙, 두 가지 컬러로 데일리하게 입기 좋습니다.","en":"A brushed-back tee with a cheerful smile print — pink or black, an easy everyday layer.","ja":"スマイルプリントが可愛い起毛Tシャツ。柔らかな起毛素材で、ピンクとブラックの2色をデイリーに楽しめます。","tw":"笑臉印花可愛的刷毛衣，柔軟溫暖，粉紅與黑兩色日常都好穿。","cn":"笑脸印花可爱的刷毛衣，柔软温暖，粉红与黑两色日常都好穿。"},"tags":{"kr":["겨울","기모","티셔츠"],"en":["Winter","Brushed fleece","Tee"],"ja":["ウィンター","起毛","Tシャツ"],"tw":["冬季","刷毛","T恤"],"cn":["冬季","刷毛","T恤"]},"href":"https://smartstore.naver.com/pppunidorea/products/12678874986","sold":false},{"id":"dot-big-ribbon-jumper","cat":"outer","kr":"도트 빅리본 점퍼","en":"Dot Big Ribbon Jumper","img":"assets/products/p-dot-big-ribbon-jumper.jpg","desc":{"kr":"도트 패턴에 큼직한 리본을 단 점퍼. 크림빛 컬러와 말랑한 실루엣이 사랑스러운 가을겨울 점퍼입니다.","en":"A dotted jumper topped with a big bow — cream tones and a rounded silhouette for autumn and winter.","ja":"ドット柄に大きなリボンを添えたジャンパー。クリーム色と丸みのあるシルエットが愛らしい秋冬のジャンパーです。","tw":"圓點圖案配件大型蝴蝶結的外套，奶油色與圓潤剪裁甜美又保暖。","cn":"圆点图案配大蝴蝶结的外套，奶油色与圆润剪裁甜美又保暖。"},"tags":{"kr":["가을·겨울","도트","점퍼","★ 5.0 · 리뷰 1"],"en":["Autumn–Winter","Dot","Jumper","★ 5.0 · 1 reviews"],"ja":["秋冬","ドット","ジャンパー","★ 5.0・レビュー1"],"tw":["秋冬","圓點","外套","★ 5.0・1 則評價"],"cn":["秋冬","圆点","外套","★ 5.0・1 条评价"]},"href":"https://smartstore.naver.com/pppunidorea/products/12626603012","sold":true},{"id":"winter-mini-ribbon-bodysuit","cat":"bodysuit","kr":"윈터 미니리본 바디수트","en":"Winter Mini Ribbon Bodysuit","img":"assets/products/p-winter-mini-ribbon-bodysuit.jpg","desc":{"kr":"블랙 플라워 패턴 위에 핑크 프릴을 두른 겨울 바디수트. 작은 리본들이 모여 윈터 무드를 완성합니다.","en":"A black floral winter bodysuit trimmed with pink frills — little ribbons gather for a warm winter mood.","ja":"ブラックのフラワーパターンにピンクのフリルを添えた冬のボディスーツ。小さなリボンが集まってウィンターなムードを仕上げます。","tw":"黑底碎花加上粉色荷葉邊的冬季連身衣，小巧蝴蝶結滿滿冬日氛圍。","cn":"黑底碎花加上粉色荷叶边的冬季连体衣，小巧蝴蝶结满满冬日氛围。"},"tags":{"kr":["겨울","바디수트","플라워","★ 5.0 · 리뷰 10"],"en":["Winter","Bodysuit","Floral print","★ 5.0 · 10 reviews"],"ja":["ウィンター","ボディスーツ","花柄","★ 5.0・レビュー10"],"tw":["冬季","連身衣","碎花","★ 5.0・10 則評價"],"cn":["冬季","连体衣","碎花","★ 5.0・10 条评价"]},"href":"https://smartstore.naver.com/pppunidorea/products/12626588538","sold":false},{"id":"moca-onepiece","cat":"dress","kr":"모카원피스","en":"Moca One-Piece","img":"assets/products/p-moca-onepiece.jpg","desc":{"kr":"모카빛 베이지 원피스. 앞면의 큰 포켓과 체크 배색 리본이 사랑스러운 데일리 원피스입니다.","en":"A moca-beige one-piece with a big front pocket and a checked ribbon detail — an easy everyday dress.","ja":"モカ色のワンピース。フロントの大きなポケットとチェックのリボンが愛らしいデイリーワンピースです。","tw":"摩卡色連身裙，前襟大口袋與格紋緞帶點綴，日常好穿又可愛。","cn":"摩卡色连身裙，前襟大口袋与格纹缎带点缀，日常好穿又可爱。"},"tags":{"kr":["가을·겨울","원피스","체크","★ 5.0 · 리뷰 1"],"en":["Autumn–Winter","One-piece","Check","★ 5.0 · 1 reviews"],"ja":["秋冬","ワンピース","チェック","★ 5.0・レビュー1"],"tw":["秋冬","連身裙","格紋","★ 5.0・1 則評價"],"cn":["秋冬","连身裙","格纹","★ 5.0・1 条评价"]},"href":"https://smartstore.naver.com/pppunidorea/products/12533480590","sold":false},{"id":"flower-daji-tee","cat":"top","kr":"꽃 다지 티셔츠","en":"Flower Daji Tee","img":"assets/products/p-flower-daji-tee.jpg","desc":{"kr":"꽃 프릴 칼라가 사랑스러운 티셔츠. 목 둘레의 화사한 꽃 장식이 얼굴을 더 환하게 보여 줍니다.","en":"A tee with a lovely floral frill collar — bright flowers around the neck frame your dog's face.","ja":"花のフリルカラーが愛らしいTシャツ。襟元の華やかなお花がお顔をより明るく見せてくれます。","tw":"花朵荷葉領超可愛的T恤，頸部一圈鮮花裝飾讓臉龐更亮眼。","cn":"花朵荷叶领超可爱的T恤，颈部一圈鲜花装饰让脸庞更亮眼。"},"tags":{"kr":["봄·여름","프릴","티셔츠","★ 5.0 · 리뷰 2"],"en":["Spring–Summer","Frill","Tee","★ 5.0 · 2 reviews"],"ja":["春夏","フリル","Tシャツ","★ 5.0・レビュー2"],"tw":["春夏","荷葉邊","T恤","★ 5.0・2 則評價"],"cn":["春夏","荷叶边","T恤","★ 5.0・2 条评价"]},"href":"https://smartstore.naver.com/pppunidorea/products/12509418860","sold":false},{"id":"frilly-onepiece","cat":"dress","kr":"프릴리 원피스","en":"Frilly One-Piece","img":"assets/products/p-frilly-onepiece.jpg","desc":{"kr":"블랙 상의에 크림 프릴 스커트를 맞춘 원피스. 겹겹 프릴과 리본이 단아하고 사랑스러운 조합입니다.","en":"A one-piece pairing a black bodice with a cream frill skirt — layered ruffles and ribbons in a lovely contrast.","ja":"ブラックのトップスにクリームのフリルスカートを合わせたワンピース。重なるフリルとリボンが清楚で愛らしい組み合わせです。","tw":"黑色上衣搭配奶油色荷葉裙的連身裙，層層荷葉與蝴蝶結端莊又可愛。","cn":"黑色上衣搭配奶油色荷叶裙的连身裙，层层荷叶与蝴蝶结端庄又可爱。"},"tags":{"kr":["가을·겨울","프릴","원피스","★ 5.0 · 리뷰 2"],"en":["Autumn–Winter","Frill","One-piece","★ 5.0 · 2 reviews"],"ja":["秋冬","フリル","ワンピース","★ 5.0・レビュー2"],"tw":["秋冬","荷葉邊","連身裙","★ 5.0・2 則評價"],"cn":["秋冬","荷叶边","连身裙","★ 5.0・2 条评价"]},"href":"https://smartstore.naver.com/pppunidorea/products/12509407268","sold":false},{"id":"cozy-vest","cat":"outer","kr":"코지 베스트","en":"Cozy Vest","img":"assets/products/p-cozy-vest.jpg","desc":{"kr":"포근한 퀼팅 베스트. 베이지 컬러에 체크 배색과 리본 장식이 코지한 겨울 분위기를 냅니다.","en":"A warm quilted vest in beige — check piping and ribbon ties for a cosy winter feel.","ja":"温かなキルティングベスト。ベージュにチェックの配色とリボンが、コージーな冬の雰囲気を添えます。","tw":"暖呼呼的菱格背心，米色搭配格紋滾邊與蝴蝶結，滿滿溫馨冬日感。","cn":"暖呼呼的菱格背心，米色搭配格纹滚边与蝴蝶结，满满温馨冬日感。"},"tags":{"kr":["겨울","퀼팅","베스트","★ 5.0 · 리뷰 2"],"en":["Winter","Quilted","Vest","★ 5.0 · 2 reviews"],"ja":["ウィンター","キルティング","ベスト","★ 5.0・レビュー2"],"tw":["冬季","菱格壓紋","背心","★ 5.0・2 則評價"],"cn":["冬季","菱格压纹","背心","★ 5.0・2 条评价"]},"href":"https://smartstore.naver.com/pppunidorea/products/12509394301","sold":false},{"id":"twist-vest","cat":"outer","kr":"트위스트 베스트","en":"Twist Vest","img":"assets/products/p-twist-vest.jpg","desc":{"kr":"핑크빛 퀼팅 베스트. 트위스트 디테일과 리본 마감으로 사랑스러운 포인트를 더했습니다.","en":"A pink quilted vest with twist detailing and ribbon trims — a sweet winter accent.","ja":"ピンクのキルティングベスト。ツイストのディテールとリボン仕上げが愛らしいポイントです。","tw":"粉色菱格背心，扭結細節與蝴蝶結收邊，甜美加分。","cn":"粉色菱格背心，扭结细节与蝴蝶结收边，甜美加分。"},"tags":{"kr":["겨울","퀼팅","베스트"],"en":["Winter","Quilted","Vest"],"ja":["ウィンター","キルティング","ベスト"],"tw":["冬季","菱格壓紋","背心"],"cn":["冬季","菱格压纹","背心"]},"href":"https://smartstore.naver.com/pppunidorea/products/12509375498","sold":false},{"id":"nude-puff-tee","cat":"top","kr":"누드 퍼프 티셔츠","en":"Nude Puff Tee","img":"assets/products/p-nude-puff-tee.jpg","desc":{"kr":"누드빛 시어 레이스의 퍼프 티셔츠. 목까지 올라오는 레이스와 퍼프 소매가 우아한 무드를 냅니다.","en":"A nude-toned sheer lace puff tee — a high lace neckline and puff sleeves with a quiet elegance.","ja":"ヌードカラーのシアーレースのパフTシャツ。首元まであるレースとパフスリーブが上品なムードを醸します。","tw":"裸膚色透膚蕾絲泡泡袖上衣，高領蕾絲設計散發優雅氛圍。","cn":"裸肤色透肤蕾丝泡泡袖上衣，高领蕾丝设计散发优雅氛围。"},"tags":{"kr":["가을·겨울","레이스","티셔츠","★ 5.0 · 리뷰 2"],"en":["Autumn–Winter","Lace","Tee","★ 5.0 · 2 reviews"],"ja":["秋冬","レース","Tシャツ","★ 5.0・レビュー2"],"tw":["秋冬","蕾絲","T恤","★ 5.0・2 則評價"],"cn":["秋冬","蕾丝","T恤","★ 5.0・2 条评价"]},"href":"https://smartstore.naver.com/pppunidorea/products/12422601621","sold":false},{"id":"bebe-love-onepiece","cat":"dress","kr":"베베러브 원피스","en":"Bebe Love One-Piece","img":"assets/products/p-bebe-love-onepiece.jpg","desc":{"kr":"크림빛 원피스에 퍼프 소매와 리본을 더한 베베러브 원피스. 사랑스러운 실루엣이 베베처럼 귀엽습니다.","en":"A cream one-piece with puff sleeves and a ribbon bow — a sweet, baby-soft silhouette.","ja":"クリーム色のワンピースにパフスリーブとリボンを添えたベベラブワンピース。愛らしいシルエットが赤ちゃんのように可愛いです。","tw":"奶油色連身裙加上泡泡袖與蝴蝶結，貝貝般可愛的甜美線條。","cn":"奶油色连身裙加上泡泡袖与蝴蝶结，贝贝般可爱的甜美线条。"},"tags":{"kr":["가을·겨울","원피스","리본","★ 5.0 · 리뷰 1"],"en":["Autumn–Winter","One-piece","Ribbon","★ 5.0 · 1 reviews"],"ja":["秋冬","ワンピース","リボン","★ 5.0・レビュー1"],"tw":["秋冬","連身裙","蝴蝶結","★ 5.0・1 則評價"],"cn":["秋冬","连身裙","蝴蝶结","★ 5.0・1 条评价"]},"href":"https://smartstore.naver.com/pppunidorea/products/12415555288","sold":false},{"id":"autumn-creamy-onepiece","cat":"dress","kr":"어텀 크리미 원피스","en":"Autumn Creamy One-Piece","img":"assets/products/p-autumn-creamy-onepiece.jpg","desc":{"kr":"크리미한 스트라이프 원피스. 프릴 칼라와 리본, 옐로 스트라이프가 어텀 무드를 담담하게 담았습니다.","en":"A creamy striped one-piece with a frill collar and ribbon — soft autumn tones in a calm design.","ja":"クリーミーなストライプのワンピース。フリルカラーとリボン、イエローのストライプが秋のムードを穏やかにまとっています。","tw":"奶油色條紋連身裙，荷葉領與蝴蝶結，黃色細條紋寫下溫柔秋意。","cn":"奶油色条纹连身裙，荷叶领与蝴蝶结，黄色细条纹写下温柔秋意。"},"tags":{"kr":["가을","원피스","스트라이프"],"en":["Autumn","One-piece","Stripe"],"ja":["秋","ワンピース","ストライプ"],"tw":["秋季","連身裙","條紋"],"cn":["秋季","连身裙","条纹"]},"href":"https://smartstore.naver.com/pppunidorea/products/12405486872","sold":true},{"id":"blue-bear-bodysuit","cat":"bodysuit","kr":"블루베어 바디수트","en":"Blue Bear Bodysuit","img":"assets/products/p-blue-bear-bodysuit.jpg","desc":{"kr":"블루빛 꽃 프린트 바디수트. 작은 리본과 레이스 밑단이 사랑스러운 블루베어 바디수트입니다.","en":"A blue floral bodysuit with little ribbons and a lace hem — sweet as a blue bear.","ja":"ブルーの花柄ボディスーツ。小さなリボンとレースの裾が愛らしいブルーベアのボディスーツです。","tw":"藍色碎花連身衣，小蝴蝶結與蕾絲下襬可愛滿分。","cn":"蓝色碎花连体衣，小蝴蝶结与蕾丝下摆可爱满分。"},"tags":{"kr":["봄·여름","바디수트","플라워","★ 5.0 · 리뷰 8"],"en":["Spring–Summer","Bodysuit","Floral print","★ 5.0 · 8 reviews"],"ja":["春夏","ボディスーツ","花柄","★ 5.0・レビュー8"],"tw":["春夏","連身衣","碎花","★ 5.0・8 則評價"],"cn":["春夏","连体衣","碎花","★ 5.0・8 条评价"]},"href":"https://smartstore.naver.com/pppunidorea/products/12405061639","sold":false},{"id":"picoc-harness","cat":"etc","kr":"피코크 하네스","en":"Picoc Harness","img":"assets/products/p-picoc-harness.jpg","desc":{"kr":"핑크와 블루, 두 가지 컬러의 꽃 하네스. 큰 레이스 리본이 화려하게 포인트를 줍니다.","en":"A floral harness in pink and blue, finished with a large lace bow.","ja":"ピンクとブルーの2色のフラワーハーネス。大きなレースのリボンが華やかなアクセントです。","tw":"粉紅與藍兩色的花卉胸背帶，大型蕾絲蝴蝶結華麗點綴。","cn":"粉红与蓝两色的花卉胸背带，大型蕾丝蝴蝶结华丽点缀。"},"tags":{"kr":["하네스","레이스","플라워","★ 5.0 · 리뷰 1"],"en":["Harness","Lace","Floral print","★ 5.0 · 1 reviews"],"ja":["ハーネス","レース","花柄","★ 5.0・レビュー1"],"tw":["胸背帶","蕾絲","碎花","★ 5.0・1 則評價"],"cn":["胸背带","蕾丝","碎花","★ 5.0・1 条评价"]},"href":"https://smartstore.naver.com/pppunidorea/products/11643840815","sold":false}];
+var SITE = {"hero":{"img":"assets/hero/hero-tartan.jpg","w":2048,"h":1752},"tiles":[{"cat":"dress","img":"assets/tiles/tile-dress.jpg","altKey":"tile.alt.dress"},{"cat":"bodysuit","img":"assets/tiles/tile-bodysuit.jpg","altKey":"tile.alt.bodysuit"},{"cat":"outer","img":"assets/tiles/tile-outer.jpg","altKey":"tile.alt.outer"},{"cat":"top","img":"assets/tiles/tile-top.jpg","altKey":"tile.alt.top"}],"loved":["modette","marron-latte-onepiece","moneote-fur-dress","petit-magnon-cardigan","coco-ribbon","rosy-tea-party-bodysuit","angel-bloom-lace-onepiece","daisy-lace-fur-vest"],"lookbook":[{"img":"assets/lookbook/lb-07-afternoon-light.jpg","cap":"Afternoon Light","altKey":"look.a1"},{"img":"assets/lookbook/lb-03-grey-tweed-above.jpg","cap":"Grey Tweed","altKey":"look.a2"},{"img":"assets/lookbook/lb-09-three-forms.jpg","cap":"Three Dress Forms","altKey":"look.a3"},{"img":"assets/lookbook/lb-10-window-tweed.jpg","cap":"At the Window","altKey":"look.a4"},{"img":"assets/lookbook/lb-05-cafe.jpg","cap":"Café Corner","altKey":"look.a5"}]};
+
+var LANGS = ['kr','en','ja','tw','cn'];
+var HTML_LANG = {kr:'ko', en:'en', ja:'ja', tw:'zh-Hant', cn:'zh-Hans'};
+var PAGE = (document.body && document.body.getAttribute('data-page')) || 'index';
+
+var lang = 'kr';
+try { var saved = localStorage.getItem('punidorae-v3-lang'); if (LANGS.indexOf(saved) >= 0) lang = saved; } catch(e){}
+
+/* ---------------- helpers ---------------- */
+function $(s, c){ return (c || document).querySelector(s); }
+function $$(s, c){ return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function t(k){ var e = T[k]; if (!e) return ''; var v = e[lang]; return (v != null && v !== '') ? v : (e.kr || ''); }
+function prodName(p){ return lang === 'kr' ? p.kr : p.en; }
+function idxOf(id){ for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) return i; return -1; }
+
+var header = $('#header');
+var menuBtn = $('#menuBtn');
+var mobileMenu = $('#mobileMenu');
+var langSelect = $('#langSelect');
+var modal = $('#modal');
+var lightbox = $('#lightbox');
+var lovedGrid = $('#lovedGrid');
+var productGrid = $('#productGrid');
+var filterBar = $('#filters');
+var colNum = $('#colNum');
+
+var activeFilter = 'all';
+var view = [];          /* product indices in current list (for modal stepping) */
+var modalPos = -1;
+var lastFocus = null;
+var lbItems = [], lbPos = 0;
+
+/* ============================================================
+   CARDS
+   ============================================================ */
+function cardHTML(p, idx, withStore){
+  var nm = prodName(p);
+  var cat = t('cat.' + p.cat);
+  var meta = '<span>' + esc(cat) + '</span>';
+  if (p.sold) meta += '<span class="sep" aria-hidden="true"></span><span>' + esc(t('card.sold')) + '</span>';
+  if (withStore) meta += '<span class="sep" aria-hidden="true"></span><a class="card-store" href="' + esc(p.href) + '" target="_blank" rel="noopener">' + esc(t('card.store')) + '</a>';
+  return '<article class="card" data-idx="' + idx + '">' +
+    '<button type="button" class="card-media" data-open="' + idx + '" aria-label="' + esc(nm) + ' — ' + esc(t('card.view')) + '">' +
+      (p.sold ? '<span class="card-badge">' + esc(t('card.sold')) + '</span>' : '') +
+      '<img src="' + p.img + '" alt="' + esc(nm) + ' · PUNIDORAE" loading="lazy" decoding="async" width="840" height="1120">' +
+    '</button>' +
+    '<div class="card-body">' +
+      '<h3 class="card-name" lang="' + (lang === 'kr' ? 'ko' : 'en') + '">' + esc(nm) + '</h3>' +
+      '<p class="card-meta">' + meta + '</p>' +
+    '</div>' +
+  '</article>';
+}
+
+function renderLoved(){
+  if (!lovedGrid) return;
+  var html = '', list = [];
+  for (var i = 0; i < SITE.loved.length; i++){
+    var idx = idxOf(SITE.loved[i]);
+    if (idx < 0) continue;
+    list.push(idx);
+    html += cardHTML(PRODUCTS[idx], idx, false);
+  }
+  view = list;
+  lovedGrid.innerHTML = html;
+}
+
+function filteredIndices(){
+  var out = [];
+  for (var i = 0; i < PRODUCTS.length; i++){
+    if (activeFilter === 'all' || PRODUCTS[i].cat === activeFilter) out.push(i);
+  }
+  return out;
+}
+
+function renderGrid(){
+  if (!productGrid) return;
+  var list = filteredIndices(), html = '';
+  for (var i = 0; i < list.length; i++) html += cardHTML(PRODUCTS[list[i]], list[i], true);
+  view = list;
+  productGrid.innerHTML = html;
+  if (colNum) colNum.textContent = list.length;
+}
+
+function countFor(f){
+  var n = 0;
+  for (var i = 0; i < PRODUCTS.length; i++) if (f === 'all' || PRODUCTS[i].cat === f) n++;
+  return n;
+}
+
+function buildFilters(){
+  if (!filterBar) return;
+  var defs = ['all','dress','bodysuit','outer','top','etc'];
+  filterBar.innerHTML = defs.map(function(f){
+    return '<button type="button" class="filter' + (f === 'all' ? ' is-active' : '') + '" role="tab" data-filter="' + f + '" aria-selected="' + (f === 'all' ? 'true' : 'false') + '">' +
+      '<span data-i18n="filter.' + f + '">' + esc(t('filter.' + f)) + '</span><span class="n" aria-hidden="true">' + countFor(f) + '</span></button>';
+  }).join('');
+}
+
+function setFilter(f, opts){
+  opts = opts || {};
+  if (['all','dress','bodysuit','outer','top','etc'].indexOf(f) === -1) f = 'all';
+  activeFilter = f;
+  if (filterBar){
+    $$('.filter', filterBar).forEach(function(b){
+      var on = b.getAttribute('data-filter') === f;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+  renderGrid();
+  if (opts.silent !== true && window.history && window.history.replaceState){
+    try {
+      var url = location.pathname + (f === 'all' ? '' : '?cat=' + f) + location.hash;
+      window.history.replaceState(null, '', url);
+    } catch(e){}
+  }
+}
+
+/* ============================================================
+   PRODUCT MODAL (clean lightbox)
+   ============================================================ */
+function renderModal(pos){
+  var p = PRODUCTS[view[pos]];
+  if (!p) return;
+  var nm = prodName(p);
+  $('#modalCat').textContent = t('cat.' + p.cat);
+  var titleEl = $('#modalTitle');
+  titleEl.textContent = nm;
+  titleEl.setAttribute('lang', lang === 'kr' ? 'ko' : 'en');
+  $('#modalSub').textContent = lang === 'kr' ? p.en : p.kr;
+  $('#modalDesc').textContent = p.desc[lang] || p.desc.kr;
+  var tags = (p.tags[lang] || p.tags.kr || []).slice();
+  if (p.sold) tags.push(t('card.sold'));
+  $('#modalTags').innerHTML = tags.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('');
+  var link = $('#modalLink');
+  link.href = p.href;
+  link.querySelector('span').textContent = t('modal.link');
+  var img = $('#modalImg');
+  img.src = p.img;
+  img.alt = nm + ' · PUNIDORAE';
+  $('#modalCount').textContent = pad2(pos + 1) + ' / ' + pad2(view.length);
+  var multi = view.length > 1;
+  $('#modalPrev').style.visibility = multi ? 'visible' : 'hidden';
+  $('#modalNext').style.visibility = multi ? 'visible' : 'hidden';
+}
+
+function openModal(pos){
+  if (!modal || !view.length) return;
+  modalPos = ((pos % view.length) + view.length) % view.length;
+  renderModal(modalPos);
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('locked');
+  if (!lastFocus) lastFocus = document.activeElement;
+}
+function closeModal(){
+  if (!modal || modalPos < 0) return;
+  modalPos = -1;
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+  if (!lightbox || !lightbox.classList.contains('open')) document.body.classList.remove('locked');
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+  lastFocus = null;
+}
+function stepModal(d){
+  if (!modal || modalPos < 0) return;
+  openModal(modalPos + d);
+}
+
+/* ============================================================
+   LOOKBOOK LIGHTBOX
+   ============================================================ */
+function collectLB(){
+  lbItems = $$('.lb-item').map(function(el){
+    var img = $('img', el);
+    return { src: img ? img.getAttribute('src') : '', alt: img ? img.getAttribute('alt') : '', cap: el.getAttribute('data-cap') || '' };
+  });
+}
+function renderLB(){
+  var it = lbItems[lbPos];
+  if (!it) return;
+  var img = $('#lbImg');
+  img.src = it.src; img.alt = it.alt || '';
+  $('#lbCap').innerHTML = '<i style="font-style:normal;color:rgba(245,240,230,.72)">N°' + pad2(lbPos + 1) + '</i>' + '<span>' + esc(it.cap) + '</span>';
+  $('#lbCount').textContent = pad2(lbPos + 1) + ' / ' + pad2(lbItems.length);
+}
+function openLB(i){
+  if (!lightbox) return;
+  collectLB();
+  if (!lbItems.length) return;
+  lbPos = ((i % lbItems.length) + lbItems.length) % lbItems.length;
+  renderLB();
+  lightbox.classList.add('open');
+  lightbox.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('locked');
+}
+function closeLB(){
+  if (!lightbox) return;
+  lightbox.classList.remove('open');
+  lightbox.setAttribute('aria-hidden', 'true');
+  if (modalPos < 0) document.body.classList.remove('locked');
+}
+function stepLB(d){
+  if (!lbItems.length) return;
+  lbPos = (lbPos + d + lbItems.length) % lbItems.length;
+  renderLB();
+}
+
+/* ============================================================
+   LANGUAGE
+   ============================================================ */
+function syncSelect(){
+  if (!langSelect) return;
+  langSelect.value = lang;
+}
+function updateMenuLabel(){
+  if (!menuBtn) return;
+  var open = mobileMenu && mobileMenu.classList.contains('open');
+  menuBtn.setAttribute('aria-label', open ? t('menu.close') : t('menu.open'));
+}
+
+function applyLang(l, opts){
+  opts = opts || {};
+  if (LANGS.indexOf(l) === -1) l = 'kr';
+  lang = l;
+  var de = document.documentElement;
+  de.lang = HTML_LANG[l];
+  de.setAttribute('data-lang', l);
+  document.title = t('meta.' + PAGE + '.title');
+  var md = $('#metaDesc');
+  if (md) md.setAttribute('content', t('meta.' + PAGE + '.desc'));
+
+  $$('[data-i18n]').forEach(function(el){
+    var v = t(el.getAttribute('data-i18n'));
+    if (v) el.textContent = v;
+  });
+  $$('[data-i18n-aria]').forEach(function(el){
+    var v = t(el.getAttribute('data-i18n-aria'));
+    if (v) el.setAttribute('aria-label', v);
+  });
+  $$('[data-i18n-alt]').forEach(function(el){
+    var v = t(el.getAttribute('data-i18n-alt'));
+    if (v) el.setAttribute('alt', v);
+  });
+  syncSelect();
+  updateMenuLabel();
+  try { localStorage.setItem('punidorae-v3-lang', lang); } catch(e){}
+
+  if (lovedGrid) renderLoved();
+  if (productGrid) renderGrid();
+  if (modal && modal.classList.contains('open') && modalPos >= 0) renderModal(modalPos);
+}
+
+/* ============================================================
+   MENU / SCROLL
+   ============================================================ */
+function toggleMenu(open){
+  if (!mobileMenu || !menuBtn) return;
+  mobileMenu.classList.toggle('open', open);
+  mobileMenu.setAttribute('aria-hidden', open ? 'false' : 'true');
+  menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  document.body.classList.toggle('locked', open);
+  updateMenuLabel();
+}
+function onScroll(){ if (header) header.classList.toggle('scrolled', window.scrollY > 10); }
+
+/* ============================================================
+   EVENTS
+   ============================================================ */
+if (menuBtn){
+  menuBtn.addEventListener('click', function(){ toggleMenu(!mobileMenu.classList.contains('open')); });
+  $$('#mobileMenu a').forEach(function(a){ a.addEventListener('click', function(){ toggleMenu(false); }); });
+}
+if (langSelect){
+  langSelect.addEventListener('change', function(){ applyLang(langSelect.value); });
+}
+if (filterBar){
+  filterBar.addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('.filter') : null;
+    if (b) setFilter(b.getAttribute('data-filter'));
+  });
+}
+document.addEventListener('click', function(ev){
+  var tg = ev.target;
+  if (!tg || !tg.closest) return;
+  var op = tg.closest('[data-open]');
+  if (op && !tg.closest('.card-store')){
+    var idx = parseInt(op.getAttribute('data-open'), 10);
+    var pos = view.indexOf(idx);
+    if (pos >= 0){ openModal(pos); return; }
+  }
+  var lb = tg.closest('.lb-item');
+  if (lb){
+    var items = $$('.lb-item');
+    openLB(items.indexOf(lb));
+    return;
+  }
+  if (tg.closest('[data-close]')){ closeModal(); return; }
+  if (tg.closest('[data-lbclose]')){ closeLB(); return; }
+});
+if ($('#modalPrev')) $('#modalPrev').addEventListener('click', function(){ stepModal(-1); });
+if ($('#modalNext')) $('#modalNext').addEventListener('click', function(){ stepModal(1); });
+if ($('#lbPrev')) $('#lbPrev').addEventListener('click', function(){ stepLB(-1); });
+if ($('#lbNext')) $('#lbNext').addEventListener('click', function(){ stepLB(1); });
+
+document.addEventListener('keydown', function(ev){
+  if (ev.key === 'Escape'){
+    if (lightbox && lightbox.classList.contains('open')) closeLB();
+    else if (modal && modal.classList.contains('open')) closeModal();
+    else if (mobileMenu && mobileMenu.classList.contains('open')) toggleMenu(false);
+    return;
+  }
+  if (lightbox && lightbox.classList.contains('open')){
+    if (ev.key === 'ArrowRight') stepLB(1);
+    else if (ev.key === 'ArrowLeft') stepLB(-1);
+    return;
+  }
+  if (modal && modal.classList.contains('open')){
+    if (ev.key === 'ArrowRight') stepModal(1);
+    else if (ev.key === 'ArrowLeft') stepModal(-1);
+  }
+});
+window.addEventListener('scroll', onScroll, {passive:true});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+onScroll();
+if (filterBar){
+  buildFilters();
+  var q = '';
+  try { q = new URLSearchParams(location.search).get('cat') || 'all'; } catch(e){ q = 'all'; }
+  setFilter(q, {silent:true});
+}
+applyLang(lang, {instant:true});
+
+})();
+
+</script>
+</body>
+</html>
