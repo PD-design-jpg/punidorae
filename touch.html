@@ -573,7 +573,15 @@ function layout(opts){
   if (!w || !h) return;
   var prevRatio = null;
   if (sceneW && stage.scrollWidth > w + 1) prevRatio = (stage.scrollLeft + w/2) / sceneW;
-  sceneW = Math.round(h * R); sceneH = h;
+  var fitW = Math.round(h * R);
+  if (fitW < w){
+    /* wide stage (desktop / landscape): scale the scene to the full stage width so the room fills edge to edge (no ivory side bands); the tiny vertical overflow is centred and clipped */
+    sceneW = w; sceneH = Math.round(w / R);
+    scene.style.top = (-Math.round((sceneH - h) / 2)) + 'px';
+  } else {
+    sceneW = fitW; sceneH = h;
+    scene.style.top = '0px';
+  }
   scene.style.width = sceneW + 'px'; scene.style.height = sceneH + 'px';
   var scrollable = sceneW > w + 1;
   wrap.classList.toggle('scrollable', scrollable);
