@@ -807,14 +807,16 @@ function renderModal(pos){
 
 function openModal(pos){
   if (!modal || !view.length) return;
+  var wasOpen = modalPos >= 0;
   modalPos = ((pos % view.length) + view.length) % view.length;
   renderModal(modalPos);
   modal.classList.add('open');
   modal.setAttribute('aria-hidden', 'false');
   document.body.classList.add('locked');
   if (!lastFocus) lastFocus = document.activeElement;
+  if (!wasOpen) ovPush('modal');
 }
-function closeModal(){
+function closeModal(fromHistory){
   if (!modal || modalPos < 0) return;
   modalPos = -1;
   modal.classList.remove('open');
@@ -822,6 +824,7 @@ function closeModal(){
   if (!lightbox || !lightbox.classList.contains('open')) document.body.classList.remove('locked');
   if (lastFocus && lastFocus.focus) lastFocus.focus();
   lastFocus = null;
+  if (fromHistory !== true && ovSheet() === 'modal') ovUnwind();
 }
 function stepModal(d){
   if (!modal || modalPos < 0) return;
@@ -849,23 +852,67 @@ function openLB(i){
   if (!lightbox) return;
   collectLB();
   if (!lbItems.length) return;
+  var wasOpen = lightbox.classList.contains('open');
   lbPos = ((i % lbItems.length) + lbItems.length) % lbItems.length;
   renderLB();
   lightbox.classList.add('open');
   lightbox.setAttribute('aria-hidden', 'false');
   document.body.classList.add('locked');
+  if (!wasOpen) ovPush('lightbox');
 }
-function closeLB(){
-  if (!lightbox) return;
+function closeLB(fromHistory){
+  if (!lightbox || !lightbox.classList.contains('open')) return;
   lightbox.classList.remove('open');
   lightbox.setAttribute('aria-hidden', 'true');
   if (modalPos < 0) document.body.classList.remove('locked');
+  if (fromHistory !== true && ovSheet() === 'lightbox') ovUnwind();
 }
 function stepLB(d){
   if (!lbItems.length) return;
   lbPos = (lbPos + d + lbItems.length) % lbItems.length;
   renderLB();
 }
+
+/* ============================================================
+   HISTORY — Back closes an open overlay (menu / modal / lightbox)
+   ============================================================ */
+var ovHist = { unwinding:false, pending:null };
+function ovOnTop(){ try { return !!(history.state && history.state.pndSheet); } catch(e){ return false; } }
+function ovSheet(){ try { return (history.state && history.state.pndSheet) ? history.state.sheet : null; } catch(e){ return null; } }
+function ovIsOpen(name){
+  if (name === 'modal') return !!(modal && modal.classList.contains('open'));
+  if (name === 'lightbox') return !!(lightbox && lightbox.classList.contains('open'));
+  if (name === 'menu') return !!(mobileMenu && mobileMenu.classList.contains('open'));
+  return false;
+}
+function ovPush(name){
+  if (ovHist.unwinding){ ovHist.pending = name; return; }
+  if (ovOnTop()){ try { history.replaceState({ pndSheet: true, sheet: name }, ''); } catch(e){} return; }
+  try { history.pushState({ pndSheet: true, sheet: name }, ''); } catch(e){}
+}
+function ovFinish(){
+  if (!ovHist.unwinding) return;
+  ovHist.unwinding = false;
+  var name = ovHist.pending; ovHist.pending = null;
+  /* reopened while the unwind was in flight: give it a fresh entry now */
+  if (name && !ovOnTop() && ovIsOpen(name)){
+    try { history.pushState({ pndSheet: true, sheet: name }, ''); } catch(e){}
+  }
+}
+function ovUnwind(){
+  if (!ovOnTop()) return;
+  ovHist.unwinding = true;
+  try { history.back(); } catch(e){ ovHist.unwinding = false; return; }
+  setTimeout(ovFinish, 800);
+}
+window.addEventListener('popstate', function(){
+  if (ovHist.unwinding){ ovFinish(); return; }
+  if (ovOnTop()) return;
+  if (lightbox && lightbox.classList.contains('open')) closeLB(true);
+  else if (modal && modal.classList.contains('open')) closeModal(true);
+  else if (mobileMenu && mobileMenu.classList.contains('open')) toggleMenu(false, {fromHistory:true});
+});
+try { if (ovOnTop()) history.replaceState(null, ''); } catch(e){}   /* stale state after reload */
 
 /* ============================================================
    LANGUAGE
@@ -925,13 +972,17 @@ function applyLang(l, opts){
 /* ============================================================
    MENU / SCROLL
    ============================================================ */
-function toggleMenu(open){
+function toggleMenu(open, opts){
   if (!mobileMenu || !menuBtn) return;
+  var wasOpen = mobileMenu.classList.contains('open');
+  opts = opts || {};
   mobileMenu.classList.toggle('open', open);
   mobileMenu.setAttribute('aria-hidden', open ? 'false' : 'true');
   menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
   document.body.classList.toggle('locked', open);
   updateMenuLabel();
+  if (open && !wasOpen) ovPush('menu');
+  else if (!open && wasOpen && !opts.fromHistory && !opts.keepHistory && ovSheet() === 'menu') ovUnwind();
 }
 function onScroll(){ if (header) header.classList.toggle('scrolled', window.scrollY > 10); }
 
@@ -940,7 +991,7 @@ function onScroll(){ if (header) header.classList.toggle('scrolled', window.scro
    ============================================================ */
 if (menuBtn){
   menuBtn.addEventListener('click', function(){ toggleMenu(!mobileMenu.classList.contains('open')); });
-  $$('#mobileMenu a').forEach(function(a){ a.addEventListener('click', function(){ toggleMenu(false); }); });
+  $$('#mobileMenu a').forEach(function(a){ a.addEventListener('click', function(){ toggleMenu(false, {keepHistory:true}); }); });
 }
 if (langSelect){
   langSelect.addEventListener('change', function(){ applyLang(langSelect.value); });

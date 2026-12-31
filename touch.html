@@ -679,6 +679,7 @@ function renderSheet(){
 }
 function openSheet(id, opener){
   if (!ZONE[id]) return;
+  var wasOpen = state.open;
   state.open = true; state.zone = id; state.filter = 'all';
   state.opener = opener || document.activeElement;
   renderSheet();
@@ -686,9 +687,12 @@ function openSheet(id, opener){
   document.documentElement.classList.add('no-scroll');
   sheet.removeAttribute('inert'); sheet.setAttribute('aria-hidden', 'false');
   page.setAttribute('inert', ''); page.setAttribute('aria-hidden', 'true');
+  /* one history entry per opened sheet, so Back closes the sheet and stays on touch.html */
+  if (!wasOpen) sheetHistPush(id);
+  else if (sheetHistOnTop() && !sheetHist.unwinding){ try { history.replaceState({ pndSheet: true, sheet: id }, ''); } catch(e){} }
   var c = $('#close'); if (c && c.focus) c.focus({preventScroll:true});
 }
-function closeSheet(){
+function closeSheet(fromHistory){
   if (!state.open) return;
   state.open = false;
   document.body.classList.remove('open');
@@ -699,7 +703,39 @@ function closeSheet(){
   var op = state.opener; state.opener = null;
   if (op && op.focus) op.focus({preventScroll:true});
   setTimeout(function(){ if (!state.open){ listEl.innerHTML = ''; chipsEl.innerHTML = ''; } }, 420);
+  /* closed by × / backdrop / Escape: drop our entry only when it is the one on top */
+  if (fromHistory !== true) sheetHistUnwind();
 }
+
+/* ============================================================
+   HISTORY — Back closes the open sheet instead of leaving the page
+   ============================================================ */
+var sheetHist = { unwinding:false };
+function sheetHistOnTop(){
+  try { return !!(history.state && history.state.pndSheet); } catch(e){ return false; }
+}
+function sheetHistPush(id){
+  if (sheetHist.unwinding) return;
+  if (sheetHistOnTop()){ try { history.replaceState({ pndSheet: true, sheet: id }, ''); } catch(e){} return; }
+  try { history.pushState({ pndSheet: true, sheet: id }, ''); } catch(e){}
+}
+function sheetHistFinish(){
+  if (!sheetHist.unwinding) return;
+  sheetHist.unwinding = false;
+  /* sheet was reopened while the unwind was in flight: give it a fresh entry now */
+  if (state.open && !sheetHistOnTop()) sheetHistPush(state.zone);
+}
+function sheetHistUnwind(){
+  if (!sheetHistOnTop()) return;
+  sheetHist.unwinding = true;
+  try { history.back(); } catch(e){ sheetHist.unwinding = false; return; }
+  setTimeout(sheetHistFinish, 800);
+}
+window.addEventListener('popstate', function(){
+  if (sheetHist.unwinding){ sheetHistFinish(); return; }
+  if (state.open && !sheetHistOnTop()) closeSheet(true);
+});
+try { if (sheetHistOnTop()) history.replaceState(null, ''); } catch(e){}   /* stale state after reload */
 
 /* ============================================================
    LANGUAGE
@@ -756,8 +792,8 @@ chipsEl.addEventListener('click', function(ev){
   renderSheet();
   var again = chipsEl.querySelector('.chip.is-active'); if (again && again.focus) again.focus({preventScroll:true});
 });
-$('#close').addEventListener('click', closeSheet);
-dim.addEventListener('click', closeSheet);
+$('#close').addEventListener('click', function(){ closeSheet(); });
+dim.addEventListener('click', function(){ closeSheet(); });
 $('#arrowPrev').addEventListener('click', function(){
   var i = SPATIAL.map(function(z){ return z.id; }).indexOf(currentZoneId());
   if (i > 0) panTo(SPATIAL[i-1].id, true);
